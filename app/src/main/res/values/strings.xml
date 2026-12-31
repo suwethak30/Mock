@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">Duevia</string>
+    <string name="tagline">Stay ahead of every due date</string>
+    <string name="summary_title">Upcoming Dues</string>
+    <string name="summary_count_placeholder">0</string>
+    <string name="summary_subtitle">All caught up for now</string>
+    <string name="empty_title">No dues scheduled yet</string>
+    <string name="empty_subtitle">Add bills, tasks, or reminders to keep everything organized in one place.</string>
+    <string name="add_due_description">Add due item</string>
 </resources>

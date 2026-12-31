@@ -1,0 +1,15 @@
+<resources>
+    <style name="Base.Theme.Duevia" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/duevia_primary_dark</item>
+        <item name="colorOnPrimary">@color/duevia_on_primary_dark</item>
+        <item name="colorPrimaryContainer">@color/duevia_primary_container_dark</item>
+        <item name="colorOnPrimaryContainer">@color/duevia_on_primary_container_dark</item>
+
+        <item name="android:colorBackground">@color/duevia_background_dark</item>
+        <item name="colorSurface">@color/duevia_surface_dark</item>
+        <item name="colorSurfaceVariant">@color/duevia_surface_variant_dark</item>
+        <item name="colorOnSurface">@color/duevia_on_surface_dark</item>
+        <item name="colorOnSurfaceVariant">@color/duevia_on_surface_variant_dark</item>
+        <item name="colorOutline">@color/duevia_outline_dark</item>
+    </style>
+</resources>
