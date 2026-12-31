@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.fragment.app.Fragment;
 
 import com.duevia.app.DueviaApplication;
+import com.duevia.app.HelpAboutActivity;
 import com.duevia.app.R;
 import com.duevia.app.data.DeadlineDatabaseHelper;
 import com.duevia.app.model.DeadlineRecord;
@@ -228,11 +229,7 @@ public class ProfileFragment extends Fragment {
 
     private void bindHelpfulOptions(@NonNull View view) {
         view.findViewById(R.id.row_help_faq).setOnClickListener(v ->
-                new MaterialAlertDialogBuilder(requireContext())
-                        .setTitle(R.string.help_faq_title)
-                        .setMessage(R.string.help_faq_message)
-                        .setPositiveButton(R.string.action_close, null)
-                        .show());
+                startActivity(new Intent(requireContext(), HelpAboutActivity.class)));
 
         view.findViewById(R.id.row_help_share).setOnClickListener(v -> shareDeadlinesSummary());
 
@@ -269,10 +266,6 @@ public class ProfileFragment extends Fragment {
 
     private void bindAppInfo(@NonNull View view) {
         view.findViewById(R.id.row_pref_about).setOnClickListener(v ->
-                new MaterialAlertDialogBuilder(requireContext())
-                        .setTitle(R.string.pref_about)
-                        .setMessage(R.string.about_dialog_message)
-                        .setPositiveButton(R.string.action_close, null)
-                        .show());
+                startActivity(new Intent(requireContext(), HelpAboutActivity.class)));
     }
 }

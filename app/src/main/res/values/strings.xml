@@ -197,6 +197,16 @@
     <string name="msg_reminders_disabled">Deadline reminders paused</string>
     <string name="msg_pref_selected">%1$s settings coming soon</string>
 
+    <!-- Help & About Page -->
+    <string name="title_help_about">Help &amp; About</string>
+    <string name="subtitle_help_about">App guide, usage tips, and references</string>
+    <string name="section_app_purpose">App Purpose</string>
+    <string name="help_app_purpose_body">Duevia is an offline-first Android deadline and reminder manager designed to keep your bills, subscriptions, personal tasks, and government renewals organized in one place with automatic status tracking.</string>
+    <string name="section_usage_instructions">Usage Instructions</string>
+    <string name="help_usage_instructions_body">1. Add Deadlines: Tap the + button on Home or Deadlines to save a title, category, due date, priority, and notes.\n\n2. Track Automatic Statuses: Deadlines automatically update to Due Today, Overdue, or Upcoming based on the current date.\n\n3. Search &amp; Filter: Use the search bar and status/category chips on My Deadlines to find records or tap any card to edit, mark paid, or delete.\n\n4. Stay Reminded: Duevia shows an in-app popup when opened on a deadline date and sends background notifications at 9:00 AM.\n\n5. Explore Services: Browse government service categories, eligibility, required documents, and official portals.</string>
+    <string name="section_reference_info">Useful Reference Information</string>
+    <string name="help_reference_info_body">• Official Portals: Always verify authentic government domains (such as .gov or .gov.in) before submitting forms or payments.\n\n• Renewal Lead Time: Start passport, license, and tax filings 2–4 weeks ahead of the due date.\n\n• Local Storage: Records are stored privately on your device in SQLite (duevia.db) and preferences in SharedPreferences.\n\n• App Version: 1.0 (com.duevia.app)</string>
+
     <!-- Empty State -->
     <string name="empty_title">No dues scheduled yet</string>
     <string name="empty_subtitle">Add bills, tasks, or reminders to keep everything organized in one place.</string>
