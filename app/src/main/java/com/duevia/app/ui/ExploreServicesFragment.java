@@ -1,8 +1,5 @@
 package com.duevia.app.ui;
 
-import android.content.ActivityNotFoundException;
-import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -17,10 +14,9 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.duevia.app.R;
+import com.duevia.app.ServiceDetailActivity;
 import com.duevia.app.model.GovService;
 import com.google.android.material.chip.ChipGroup;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.ArrayList;
@@ -64,7 +60,7 @@ public class ExploreServicesFragment extends Fragment {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 searchQuery = s == null ? "" : s.toString().trim().toLowerCase(Locale.getDefault());
-                renderServices(view);
+                renderServices();
             }
 
             @Override
@@ -75,13 +71,13 @@ public class ExploreServicesFragment extends Fragment {
         ChipGroup chipGroup = view.findViewById(R.id.chip_group_gov_categories);
         chipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
             selectedChipId = checkedIds.isEmpty() ? R.id.chip_gov_all : checkedIds.get(0);
-            renderServices(view);
+            renderServices();
         });
 
-        renderServices(view);
+        renderServices();
     }
 
-    private void renderServices(@NonNull View root) {
+    private void renderServices() {
         List<GovService> filtered = new ArrayList<>();
         for (GovService service : allServices) {
             if (!matchesCategory(service)) {
@@ -128,7 +124,8 @@ public class ExploreServicesFragment extends Fragment {
             descView.setText(service.getDescription());
             refView.setText(getString(R.string.ref_portal_label, service.getReferenceAgency()));
 
-            card.setOnClickListener(v -> showReferenceDialog(root, service));
+            card.setOnClickListener(v ->
+                    startActivity(ServiceDetailActivity.createIntent(requireContext(), service)));
 
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
@@ -158,32 +155,6 @@ public class ExploreServicesFragment extends Fragment {
         return true;
     }
 
-    private void showReferenceDialog(@NonNull View root, @NonNull GovService service) {
-        String details = getString(
-                R.string.ref_dialog_details,
-                service.getDueCycle(),
-                service.getRequiredDocuments(),
-                service.getReferenceAgency(),
-                service.getPortalUrl()
-        );
-
-        new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(service.getTitle())
-                .setMessage(service.getDescription() + "\n\n" + details)
-                .setNegativeButton(R.string.action_close, null)
-                .setPositiveButton(R.string.action_open_portal, (dialog, which) -> openPortal(root, service.getPortalUrl()))
-                .show();
-    }
-
-    private void openPortal(@NonNull View root, @NonNull String url) {
-        try {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-            startActivity(intent);
-        } catch (ActivityNotFoundException e) {
-            Snackbar.make(root, R.string.msg_portal_unavailable, Snackbar.LENGTH_SHORT).show();
-        }
-    }
-
     private List<GovService> buildCatalog() {
         return Arrays.asList(
                 new GovService(
@@ -192,7 +163,9 @@ public class ExploreServicesFragment extends Fragment {
                         getString(R.string.filter_gov_tax),
                         "File annual income tax returns, claim eligible deductions, and download verified acknowledgements.",
                         "Annual • Typically due July 31",
+                        "• Individuals with total income above the basic exemption limit\n• Registered businesses, freelancers, and salaried taxpayers\n• Taxpayers claiming refunds or carrying forward losses",
                         "• Tax ID / PAN\n• Annual salary or income statement\n• Bank statements and deduction proofs",
+                        "1. Sign in on the Income Tax e-Filing portal.\n2. Select the relevant assessment year and ITR form.\n3. Verify pre-filled income, bank, and deduction details.\n4. Submit the return and complete e-Verification.\n5. Save the acknowledgement receipt for your records.",
                         "Income Tax Department",
                         "https://www.incometax.gov.in",
                         R.drawable.ic_wallet
@@ -203,7 +176,9 @@ public class ExploreServicesFragment extends Fragment {
                         getString(R.string.filter_gov_tax),
                         "Pay municipal property tax assessments on time to avoid late penalties and retain rebate eligibility.",
                         "Half-yearly or Annual",
+                        "• Owners of residential, commercial, or vacant land properties\n• Leaseholders responsible for municipal assessments",
                         "• Property assessment number\n• Owner identity proof\n• Previous tax receipt",
+                        "1. Open your municipal corporation property tax portal.\n2. Enter your assessment or property ID number.\n3. Review the calculated tax, rebates, and due date.\n4. Complete payment using UPI, net banking, or card.\n5. Download and archive the official payment receipt.",
                         "Municipal Corporation Portal",
                         "https://www.india.gov.in",
                         R.drawable.ic_wallet
@@ -214,7 +189,9 @@ public class ExploreServicesFragment extends Fragment {
                         getString(R.string.filter_gov_identity),
                         "Renew your passport before expiry or update personal details through the official appointment portal.",
                         "Every 10 years • Apply 6–9 months early",
+                        "• Citizens holding an expiring, expired, or full passport\n• Applicants requiring updated personal or address details",
                         "• Existing passport copy\n• Proof of address\n• Government photo ID",
+                        "1. Register or sign in on the Passport Seva portal.\n2. Complete the Re-issue of Passport application form.\n3. Pay the application fee and schedule an appointment.\n4. Visit the Passport Seva Kendra with original documents.\n5. Track dispatch status online until delivery.",
                         "Passport Seva Kendra",
                         "https://www.passportindia.gov.in",
                         R.drawable.ic_check_circle
@@ -225,7 +202,9 @@ public class ExploreServicesFragment extends Fragment {
                         getString(R.string.filter_gov_identity),
                         "Keep residential address, phone number, and supporting KYC documents up to date.",
                         "As needed • Periodic KYC review",
+                        "• Enrolled residents whose address or contact details changed\n• Residents advised to refresh supporting POI/POA documents",
                         "• Current ID number\n• Recent address proof\n• Registered mobile number for OTP",
+                        "1. Log in to the official UIDAI citizen portal using OTP.\n2. Choose Address Update or Document Update.\n3. Upload a clear scan of the valid supporting document.\n4. Submit the request and note the Service Request Number (SRN).\n5. Download the updated e-card once approved.",
                         "UIDAI Citizen Portal",
                         "https://uidai.gov.in",
                         R.drawable.ic_check_circle
@@ -236,7 +215,9 @@ public class ExploreServicesFragment extends Fragment {
                         getString(R.string.filter_gov_transport),
                         "Renew driving licenses, check vehicle registration validity, and track emission certificates.",
                         "Varies by vehicle age & class",
+                        "• Holders of valid or recently expired driving licenses\n• Registered vehicle owners approaching RC or PUC expiry",
                         "• Driving license / RC number\n• Valid insurance certificate\n• Pollution Under Control (PUC) certificate",
+                        "1. Visit the Parivahan Sewa portal and choose your state.\n2. Select Driving License or Vehicle Related Services.\n3. Enter license/registration details and upload documents.\n4. Pay the renewal fee and book an RTO slot if required.\n5. Save the digital RC/DL update in your records.",
                         "Parivahan Sewa",
                         "https://parivahan.gov.in",
                         R.drawable.ic_calendar_due
@@ -247,7 +228,9 @@ public class ExploreServicesFragment extends Fragment {
                         getString(R.string.filter_gov_utilities),
                         "Track monthly or bi-monthly civic utility bills and save payment receipts for future reference.",
                         "Monthly or Bi-monthly",
+                        "• Residential and commercial consumers with active utility connections\n• Tenants paying utility charges under a lease agreement",
                         "• Consumer / account number\n• Latest meter reading\n• Registered email or phone",
+                        "1. Visit your state electricity or water board portal.\n2. Enter your consumer or service connection number.\n3. Verify billed units, taxes, and the final due date.\n4. Pay online and keep the transaction reference.\n5. Set a recurring Duevia reminder for the next billing cycle.",
                         "State Utility Board",
                         "https://www.india.gov.in",
                         R.drawable.ic_calendar_due
