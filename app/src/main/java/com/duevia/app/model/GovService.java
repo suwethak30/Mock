@@ -14,7 +14,9 @@ public class GovService {
     private final String categoryLabel;
     private final String description;
     private final String dueCycle;
+    private final String eligibility;
     private final String requiredDocuments;
+    private final String applicationSteps;
     private final String referenceAgency;
     private final String portalUrl;
     private final int iconResId;
@@ -25,7 +27,9 @@ public class GovService {
             String categoryLabel,
             String description,
             String dueCycle,
+            String eligibility,
             String requiredDocuments,
+            String applicationSteps,
             String referenceAgency,
             String portalUrl,
             int iconResId
@@ -35,7 +39,9 @@ public class GovService {
         this.categoryLabel = categoryLabel;
         this.description = description;
         this.dueCycle = dueCycle;
+        this.eligibility = eligibility;
         this.requiredDocuments = requiredDocuments;
+        this.applicationSteps = applicationSteps;
         this.referenceAgency = referenceAgency;
         this.portalUrl = portalUrl;
         this.iconResId = iconResId;
@@ -61,8 +67,16 @@ public class GovService {
         return dueCycle;
     }
 
+    public String getEligibility() {
+        return eligibility;
+    }
+
     public String getRequiredDocuments() {
         return requiredDocuments;
+    }
+
+    public String getApplicationSteps() {
+        return applicationSteps;
     }
 
     public String getReferenceAgency() {

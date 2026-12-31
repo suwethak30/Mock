@@ -75,6 +75,14 @@
     <string name="action_open_portal">Open Portal</string>
     <string name="action_close">Close</string>
     <string name="msg_portal_unavailable">No browser found to open this reference link</string>
+
+    <!-- Service Detail Page -->
+    <string name="detail_section_eligibility">Eligibility</string>
+    <string name="detail_section_documents">Required Documents</string>
+    <string name="detail_section_steps">Application Steps</string>
+    <string name="detail_section_official_link">Official Website</string>
+    <string name="detail_open_official_website">Open Official Website</string>
+    <string name="detail_back_description">Navigate back</string>
     <string name="category_utilities">Utilities &amp; Bills</string>
     <string name="category_utilities_desc">Electricity, water, gas, and broadband</string>
     <string name="category_subscriptions">Subscriptions</string>
