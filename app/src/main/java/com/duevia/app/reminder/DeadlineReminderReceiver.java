@@ -1,0 +1,104 @@
+package com.duevia.app.reminder;
+
+import android.Manifest;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.text.TextUtils;
+
+import androidx.annotation.NonNull;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
+import androidx.core.content.ContextCompat;
+
+import com.duevia.app.AddDeadlineActivity;
+import com.duevia.app.MainActivity;
+import com.duevia.app.R;
+
+public class DeadlineReminderReceiver extends BroadcastReceiver {
+
+    public static final String CHANNEL_ID = "duevia_deadlines_channel";
+    public static final String EXTRA_DEADLINE_ID = "extra_reminder_deadline_id";
+    public static final String EXTRA_TITLE = "extra_reminder_title";
+    public static final String EXTRA_CATEGORY = "extra_reminder_category";
+    public static final String EXTRA_DUE_DATE = "extra_reminder_due_date";
+    public static final String EXTRA_PRIORITY = "extra_reminder_priority";
+    public static final String EXTRA_DESCRIPTION = "extra_reminder_description";
+
+    public static void ensureNotificationChannel(@NonNull Context context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationManager manager = context.getSystemService(NotificationManager.class);
+            if (manager == null || manager.getNotificationChannel(CHANNEL_ID) != null) {
+                return;
+            }
+            NotificationChannel channel = new NotificationChannel(
+                    CHANNEL_ID,
+                    context.getString(R.string.reminder_channel_name),
+                    NotificationManager.IMPORTANCE_HIGH
+            );
+            channel.setDescription(context.getString(R.string.reminder_channel_description));
+            manager.createNotificationChannel(channel);
+        }
+    }
+
+    @Override
+    public void onReceive(@NonNull Context context, @NonNull Intent intent) {
+        ensureNotificationChannel(context);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+
+        long deadlineId = intent.getLongExtra(EXTRA_DEADLINE_ID, -1);
+        String title = intent.getStringExtra(EXTRA_TITLE);
+        String category = intent.getStringExtra(EXTRA_CATEGORY);
+        String dueDate = intent.getStringExtra(EXTRA_DUE_DATE);
+        String priority = intent.getStringExtra(EXTRA_PRIORITY);
+        String description = intent.getStringExtra(EXTRA_DESCRIPTION);
+
+        if (TextUtils.isEmpty(title)) {
+            title = context.getString(R.string.app_name);
+        }
+
+        String summary = context.getString(
+                R.string.reminder_notification_summary,
+                TextUtils.isEmpty(category) ? context.getString(R.string.app_name) : category,
+                TextUtils.isEmpty(dueDate) ? "" : dueDate,
+                TextUtils.isEmpty(priority) ? context.getString(R.string.priority_medium) : priority
+        );
+
+        String bigText = TextUtils.isEmpty(description) ? summary : summary + "\n" + description;
+
+        Intent tapIntent = deadlineId > 0
+                ? AddDeadlineActivity.createEditIntent(context, deadlineId)
+                : new Intent(context, MainActivity.class);
+        tapIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+
+        PendingIntent contentIntent = PendingIntent.getActivity(
+                context,
+                (int) (deadlineId > 0 ? deadlineId : 0),
+                tapIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_notifications)
+                .setContentTitle(title)
+                .setContentText(summary)
+                .setStyle(new NotificationCompat.BigTextStyle().bigText(bigText))
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setCategory(NotificationCompat.CATEGORY_REMINDER)
+                .setAutoCancel(true)
+                .setContentIntent(contentIntent);
+
+        int notificationId = deadlineId > 0 ? (int) (deadlineId % Integer.MAX_VALUE) : (int) System.currentTimeMillis();
+        NotificationManagerCompat.from(context).notify(notificationId, builder.build());
+    }
+}

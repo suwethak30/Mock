@@ -109,6 +109,12 @@
     <string name="confirm_delete_message">This will permanently remove \"%1$s\" from Duevia.</string>
     <string name="msg_deadline_updated">Updated deadline: %1$s</string>
     <string name="msg_deadline_deleted">Deleted: %1$s</string>
+
+    <!-- Reminders & Notifications -->
+    <string name="reminder_channel_name">Deadline Reminders</string>
+    <string name="reminder_channel_description">Date-based alerts for upcoming Duevia deadlines</string>
+    <string name="reminder_notification_summary">%1$s • Due %2$s (%3$s Priority)</string>
+    <string name="reminder_scheduled_label">Reminder at 9:00 AM</string>
     <string name="error_title_required">Please enter a deadline title</string>
     <string name="error_date_required">Please choose a deadline date</string>
     <string name="msg_deadline_saved">Saved deadline: %1$s (%2$s)</string>
