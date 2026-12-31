@@ -83,6 +83,23 @@
     <string name="detail_section_official_link">Official Website</string>
     <string name="detail_open_official_website">Open Official Website</string>
     <string name="detail_back_description">Navigate back</string>
+
+    <!-- Add Deadline Form -->
+    <string name="title_add_deadline">Add Deadline</string>
+    <string name="subtitle_add_deadline">Schedule a new bill, filing, or reminder</string>
+    <string name="hint_deadline_title">Title</string>
+    <string name="hint_deadline_category">Category</string>
+    <string name="hint_deadline_description">Description</string>
+    <string name="hint_deadline_date">Deadline Date</string>
+    <string name="label_deadline_priority">Priority</string>
+    <string name="priority_low">Low</string>
+    <string name="priority_medium">Medium</string>
+    <string name="priority_high">High</string>
+    <string name="hint_deadline_notes">Notes (optional)</string>
+    <string name="action_save_deadline">Save Deadline</string>
+    <string name="error_title_required">Please enter a deadline title</string>
+    <string name="error_date_required">Please choose a deadline date</string>
+    <string name="msg_deadline_saved">Saved deadline: %1$s (%2$s)</string>
     <string name="category_utilities">Utilities &amp; Bills</string>
     <string name="category_utilities_desc">Electricity, water, gas, and broadband</string>
     <string name="category_subscriptions">Subscriptions</string>
