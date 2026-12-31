@@ -15,19 +15,21 @@ import androidx.fragment.app.Fragment;
 
 import com.duevia.app.MainActivity;
 import com.duevia.app.R;
-import com.duevia.app.model.DueItem;
+import com.duevia.app.data.DeadlineDatabaseHelper;
+import com.duevia.app.model.DeadlineRecord;
 import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class MyDeadlinesFragment extends Fragment {
 
-    private List<DueItem> allDeadlines;
+    private DeadlineDatabaseHelper dbHelper;
     private LinearLayout listContainer;
     private View emptyStateView;
+    private int currentFilterId = R.id.chip_all;
 
     public MyDeadlinesFragment() {
         super(R.layout.fragment_my_deadlines);
@@ -37,14 +39,7 @@ public class MyDeadlinesFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        allDeadlines = Arrays.asList(
-                new DueItem("Electricity Bill", "Due in 2 days", "$68.40", DueItem.Status.DUE_SOON, R.drawable.ic_wallet),
-                new DueItem("Cloud Storage Plan", "Due in 6 days", "$9.99", DueItem.Status.UPCOMING, R.drawable.ic_calendar_due),
-                new DueItem("Car Insurance Renewal", "Due in 14 days", "$112.00", DueItem.Status.UPCOMING, R.drawable.ic_calendar_due),
-                new DueItem("Water Utility", "Overdue by 1 day", "$24.50", DueItem.Status.OVERDUE, R.drawable.ic_warning),
-                new DueItem("Internet Service", "Paid yesterday", "$49.99", DueItem.Status.PAID, R.drawable.ic_check_circle)
-        );
-
+        dbHelper = new DeadlineDatabaseHelper(requireContext());
         listContainer = view.findViewById(R.id.container_deadlines_list);
         emptyStateView = view.findViewById(R.id.empty_deadlines);
 
@@ -61,25 +56,36 @@ public class MyDeadlinesFragment extends Fragment {
 
         ChipGroup chipGroup = view.findViewById(R.id.chip_group_deadlines);
         chipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            int checkedId = checkedIds.isEmpty() ? R.id.chip_all : checkedIds.get(0);
-            renderFilteredList(view, checkedId);
+            currentFilterId = checkedIds.isEmpty() ? R.id.chip_all : checkedIds.get(0);
+            renderFilteredList();
         });
 
-        renderFilteredList(view, R.id.chip_all);
+        renderFilteredList();
     }
 
-    private void renderFilteredList(@NonNull View root, int filterId) {
-        List<DueItem> filtered = new ArrayList<>();
-        for (DueItem item : allDeadlines) {
-            if (filterId == R.id.chip_all) {
-                filtered.add(item);
-            } else if (filterId == R.id.chip_upcoming
-                    && (item.getStatus() == DueItem.Status.UPCOMING || item.getStatus() == DueItem.Status.DUE_SOON)) {
-                filtered.add(item);
-            } else if (filterId == R.id.chip_overdue && item.getStatus() == DueItem.Status.OVERDUE) {
-                filtered.add(item);
-            } else if (filterId == R.id.chip_paid && item.getStatus() == DueItem.Status.PAID) {
-                filtered.add(item);
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (listContainer != null) {
+            renderFilteredList();
+        }
+    }
+
+    private void renderFilteredList() {
+        List<DeadlineRecord> allDeadlines = dbHelper.getAllDeadlines();
+        List<DeadlineRecord> filtered = new ArrayList<>();
+
+        for (DeadlineRecord record : allDeadlines) {
+            String status = record.getStatus();
+            if (currentFilterId == R.id.chip_all) {
+                filtered.add(record);
+            } else if (currentFilterId == R.id.chip_upcoming
+                    && (DeadlineRecord.STATUS_UPCOMING.equals(status) || DeadlineRecord.STATUS_DUE_SOON.equals(status))) {
+                filtered.add(record);
+            } else if (currentFilterId == R.id.chip_overdue && DeadlineRecord.STATUS_OVERDUE.equals(status)) {
+                filtered.add(record);
+            } else if (currentFilterId == R.id.chip_paid && DeadlineRecord.STATUS_PAID.equals(status)) {
+                filtered.add(record);
             }
         }
 
@@ -96,7 +102,7 @@ public class MyDeadlinesFragment extends Fragment {
         LayoutInflater inflater = LayoutInflater.from(requireContext());
         int spacing = getResources().getDimensionPixelSize(R.dimen.duevia_space_sm);
 
-        for (DueItem item : filtered) {
+        for (DeadlineRecord record : filtered) {
             View card = inflater.inflate(R.layout.view_due_item_card, listContainer, false);
 
             ImageView iconView = card.findViewById(R.id.image_due_icon);
@@ -105,14 +111,13 @@ public class MyDeadlinesFragment extends Fragment {
             TextView amountView = card.findViewById(R.id.text_due_amount);
             TextView statusView = card.findViewById(R.id.text_due_status);
 
-            iconView.setImageResource(item.getIconResId());
-            titleView.setText(item.getTitle());
-            subtitleView.setText(item.getDueDateLabel());
-            amountView.setText(item.getAmount());
-            applyStatusStyle(statusView, item.getStatus());
+            iconView.setImageResource(resolveIcon(record.getStatus()));
+            titleView.setText(record.getTitle());
+            subtitleView.setText(record.getCategory() + " • " + record.getDueDate());
+            amountView.setText(record.getPriority());
+            applyStatusStyle(statusView, record.getStatus());
 
-            card.setOnClickListener(v ->
-                    Snackbar.make(root, getString(R.string.msg_deadline_selected, item.getTitle()), Snackbar.LENGTH_SHORT).show());
+            card.setOnClickListener(v -> showRecordActions(record));
 
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
@@ -123,33 +128,82 @@ public class MyDeadlinesFragment extends Fragment {
         }
     }
 
-    private void applyStatusStyle(@NonNull TextView statusView, @NonNull DueItem.Status status) {
+    private void showRecordActions(@NonNull DeadlineRecord record) {
+        boolean isPaid = DeadlineRecord.STATUS_PAID.equals(record.getStatus());
+        String toggleLabel = getString(isPaid ? R.string.action_mark_upcoming : R.string.action_mark_paid);
+
+        String[] options = new String[]{
+                getString(R.string.action_edit),
+                toggleLabel,
+                getString(R.string.action_delete)
+        };
+
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(record.getTitle())
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        if (getActivity() instanceof MainActivity) {
+                            ((MainActivity) getActivity()).openEditDeadline(record.getId());
+                        }
+                    } else if (which == 1) {
+                        record.setStatus(isPaid ? DeadlineRecord.STATUS_UPCOMING : DeadlineRecord.STATUS_PAID);
+                        dbHelper.updateDeadline(record);
+                        renderFilteredList();
+                        if (getView() != null) {
+                            Snackbar.make(getView(), getString(R.string.msg_deadline_updated, record.getTitle()), Snackbar.LENGTH_SHORT).show();
+                        }
+                    } else if (which == 2) {
+                        confirmDelete(record);
+                    }
+                })
+                .show();
+    }
+
+    private void confirmDelete(@NonNull DeadlineRecord record) {
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.confirm_delete_title)
+                .setMessage(getString(R.string.confirm_delete_message, record.getTitle()))
+                .setNegativeButton(R.string.action_close, null)
+                .setPositiveButton(R.string.action_delete, (dialog, which) -> {
+                    dbHelper.deleteDeadline(record.getId());
+                    renderFilteredList();
+                    if (getView() != null) {
+                        Snackbar.make(getView(), getString(R.string.msg_deadline_deleted, record.getTitle()), Snackbar.LENGTH_SHORT).show();
+                    }
+                })
+                .show();
+    }
+
+    private int resolveIcon(String status) {
+        if (DeadlineRecord.STATUS_PAID.equals(status)) {
+            return R.drawable.ic_check_circle;
+        } else if (DeadlineRecord.STATUS_OVERDUE.equals(status)) {
+            return R.drawable.ic_warning;
+        }
+        return R.drawable.ic_calendar_due;
+    }
+
+    private void applyStatusStyle(@NonNull TextView statusView, String status) {
         int textRes;
         int textColorRes;
         int bgColorRes;
 
-        switch (status) {
-            case DUE_SOON:
-                textRes = R.string.status_due_soon;
-                textColorRes = R.color.duevia_status_due_soon;
-                bgColorRes = R.color.duevia_status_due_soon_container;
-                break;
-            case OVERDUE:
-                textRes = R.string.status_overdue;
-                textColorRes = R.color.duevia_status_overdue;
-                bgColorRes = R.color.duevia_status_overdue_container;
-                break;
-            case PAID:
-                textRes = R.string.status_paid;
-                textColorRes = R.color.duevia_status_paid;
-                bgColorRes = R.color.duevia_status_paid_container;
-                break;
-            case UPCOMING:
-            default:
-                textRes = R.string.status_upcoming;
-                textColorRes = R.color.duevia_status_upcoming;
-                bgColorRes = R.color.duevia_status_upcoming_container;
-                break;
+        if (DeadlineRecord.STATUS_DUE_SOON.equals(status)) {
+            textRes = R.string.status_due_soon;
+            textColorRes = R.color.duevia_status_due_soon;
+            bgColorRes = R.color.duevia_status_due_soon_container;
+        } else if (DeadlineRecord.STATUS_OVERDUE.equals(status)) {
+            textRes = R.string.status_overdue;
+            textColorRes = R.color.duevia_status_overdue;
+            bgColorRes = R.color.duevia_status_overdue_container;
+        } else if (DeadlineRecord.STATUS_PAID.equals(status)) {
+            textRes = R.string.status_paid;
+            textColorRes = R.color.duevia_status_paid;
+            bgColorRes = R.color.duevia_status_paid_container;
+        } else {
+            textRes = R.string.status_upcoming;
+            textColorRes = R.color.duevia_status_upcoming;
+            bgColorRes = R.color.duevia_status_upcoming_container;
         }
 
         statusView.setText(textRes);

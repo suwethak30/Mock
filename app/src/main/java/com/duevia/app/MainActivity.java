@@ -45,11 +45,11 @@ public class MainActivity extends AppCompatActivity {
                     if (result.getResultCode() == RESULT_OK && result.getData() != null) {
                         String title = result.getData().getStringExtra(AddDeadlineActivity.EXTRA_TITLE);
                         String date = result.getData().getStringExtra(AddDeadlineActivity.EXTRA_DATE);
-                        Snackbar.make(
-                                findViewById(R.id.fragment_container),
-                                getString(R.string.msg_deadline_saved, title, date),
-                                Snackbar.LENGTH_LONG
-                        ).show();
+                        boolean isEdit = result.getData().getBooleanExtra(AddDeadlineActivity.EXTRA_IS_EDIT, false);
+                        String message = isEdit
+                                ? getString(R.string.msg_deadline_updated, title)
+                                : getString(R.string.msg_deadline_saved, title, date);
+                        Snackbar.make(findViewById(R.id.fragment_container), message, Snackbar.LENGTH_LONG).show();
                     }
                 }
         );
@@ -116,6 +116,10 @@ public class MainActivity extends AppCompatActivity {
 
     public void openAddDeadline() {
         addDeadlineLauncher.launch(new Intent(this, AddDeadlineActivity.class));
+    }
+
+    public void openEditDeadline(long deadlineId) {
+        addDeadlineLauncher.launch(AddDeadlineActivity.createEditIntent(this, deadlineId));
     }
 
     private void navigateTo(

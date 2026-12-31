@@ -1,5 +1,6 @@
 package com.duevia.app;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -7,11 +8,14 @@ import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.duevia.app.data.DeadlineDatabaseHelper;
+import com.duevia.app.model.DeadlineRecord;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.ChipGroup;
@@ -26,12 +30,14 @@ import java.util.TimeZone;
 
 public class AddDeadlineActivity extends AppCompatActivity {
 
+    public static final String EXTRA_DEADLINE_ID = "extra_deadline_id";
     public static final String EXTRA_TITLE = "extra_deadline_title";
-    public static final String EXTRA_CATEGORY = "extra_deadline_category";
-    public static final String EXTRA_DESCRIPTION = "extra_deadline_description";
     public static final String EXTRA_DATE = "extra_deadline_date";
-    public static final String EXTRA_PRIORITY = "extra_deadline_priority";
-    public static final String EXTRA_NOTES = "extra_deadline_notes";
+    public static final String EXTRA_IS_EDIT = "extra_is_edit";
+
+    private DeadlineDatabaseHelper dbHelper;
+    private long editingId = -1;
+    private String editingStatus = DeadlineRecord.STATUS_UPCOMING;
 
     private TextInputLayout titleLayout;
     private TextInputLayout dateLayout;
@@ -44,6 +50,12 @@ public class AddDeadlineActivity extends AppCompatActivity {
 
     private String selectedDateText = "";
 
+    public static Intent createEditIntent(@NonNull Context context, long deadlineId) {
+        Intent intent = new Intent(context, AddDeadlineActivity.class);
+        intent.putExtra(EXTRA_DEADLINE_ID, deadlineId);
+        return intent;
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -55,6 +67,8 @@ public class AddDeadlineActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        dbHelper = new DeadlineDatabaseHelper(this);
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar_add_deadline);
         toolbar.setNavigationOnClickListener(v -> finish());
@@ -71,7 +85,40 @@ public class AddDeadlineActivity extends AppCompatActivity {
 
         setupCategoryDropdown();
         setupDatePicker();
+
+        editingId = getIntent().getLongExtra(EXTRA_DEADLINE_ID, -1);
+        if (editingId > 0) {
+            DeadlineRecord existing = dbHelper.getDeadlineById(editingId);
+            if (existing != null) {
+                toolbar.setTitle(R.string.title_edit_deadline);
+                toolbar.setSubtitle(R.string.subtitle_edit_deadline);
+                saveButton.setText(R.string.action_update_deadline);
+                populateFields(existing);
+            } else {
+                editingId = -1;
+            }
+        }
+
         saveButton.setOnClickListener(v -> attemptSave());
+    }
+
+    private void populateFields(@NonNull DeadlineRecord record) {
+        titleInput.setText(record.getTitle());
+        categoryDropdown.setText(record.getCategory(), false);
+        descriptionInput.setText(record.getDescription());
+        selectedDateText = record.getDueDate();
+        dateInput.setText(selectedDateText);
+        notesInput.setText(record.getNotes());
+        editingStatus = record.getStatus();
+
+        String priority = record.getPriority();
+        if (getString(R.string.priority_high).equalsIgnoreCase(priority)) {
+            priorityChipGroup.check(R.id.chip_priority_high);
+        } else if (getString(R.string.priority_low).equalsIgnoreCase(priority)) {
+            priorityChipGroup.check(R.id.chip_priority_low);
+        } else {
+            priorityChipGroup.check(R.id.chip_priority_medium);
+        }
     }
 
     private void setupCategoryDropdown() {
@@ -141,13 +188,28 @@ public class AddDeadlineActivity extends AppCompatActivity {
             return;
         }
 
+        boolean isEdit = editingId > 0;
+        DeadlineRecord record = new DeadlineRecord(
+                isEdit ? editingId : 0,
+                title,
+                category,
+                description,
+                date,
+                priority,
+                notes,
+                isEdit ? editingStatus : DeadlineRecord.STATUS_UPCOMING
+        );
+
+        if (isEdit) {
+            dbHelper.updateDeadline(record);
+        } else {
+            dbHelper.insertDeadline(record);
+        }
+
         Intent result = new Intent();
         result.putExtra(EXTRA_TITLE, title);
-        result.putExtra(EXTRA_CATEGORY, category);
-        result.putExtra(EXTRA_DESCRIPTION, description);
         result.putExtra(EXTRA_DATE, date);
-        result.putExtra(EXTRA_PRIORITY, priority);
-        result.putExtra(EXTRA_NOTES, notes);
+        result.putExtra(EXTRA_IS_EDIT, isEdit);
         setResult(RESULT_OK, result);
         finish();
     }
