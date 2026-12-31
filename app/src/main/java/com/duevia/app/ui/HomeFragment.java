@@ -1,7 +1,6 @@
 package com.duevia.app.ui;
 
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -80,7 +79,7 @@ public class HomeFragment extends Fragment {
 
         for (DeadlineRecord record : records) {
             String status = record.getStatus();
-            if (DeadlineRecord.STATUS_DUE_SOON.equals(status)) {
+            if (DeadlineRecord.STATUS_DUE_TODAY.equals(status) || DeadlineRecord.STATUS_DUE_SOON.equals(status)) {
                 dueSoon++;
                 upcomingTotal++;
             } else if (DeadlineRecord.STATUS_UPCOMING.equals(status)) {
@@ -162,25 +161,10 @@ public class HomeFragment extends Fragment {
         container.setVisibility(View.VISIBLE);
         emptyState.setVisibility(View.GONE);
 
-        LayoutInflater inflater = LayoutInflater.from(requireContext());
-        int spacing = getResources().getDimensionPixelSize(R.dimen.duevia_space_sm);
-
-        for (DeadlineRecord record : records) {
-            View card = inflater.inflate(R.layout.view_due_item_card, container, false);
-            DeadlineCardBinder.bind(requireContext(), card, record);
-
-            card.setOnClickListener(v -> {
-                if (getActivity() instanceof MainActivity) {
-                    ((MainActivity) getActivity()).openEditDeadline(record.getId());
-                }
-            });
-
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-            );
-            params.bottomMargin = spacing;
-            container.addView(card, params);
-        }
+        DeadlineCardBinder.renderGroupedSections(requireContext(), container, records, record -> {
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).openEditDeadline(record.getId());
+            }
+        });
     }
 }

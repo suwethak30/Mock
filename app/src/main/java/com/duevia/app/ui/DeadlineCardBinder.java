@@ -3,8 +3,10 @@ package com.duevia.app.ui;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.text.TextUtils;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -13,13 +15,111 @@ import androidx.core.content.ContextCompat;
 import com.duevia.app.R;
 import com.duevia.app.model.DeadlineRecord;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
- * Shared binder for rendering a {@link DeadlineRecord} into {@code view_due_item_card.xml}
- * with its due date, status badge, and priority badge.
+ * Shared binder for rendering {@link DeadlineRecord} cards and grouped sections
+ * (Due Today, Overdue, Upcoming, Completed) into {@code view_due_item_card.xml}.
  */
 final class DeadlineCardBinder {
 
+    interface OnDeadlineClickListener {
+        void onDeadlineClick(@NonNull DeadlineRecord record);
+    }
+
     private DeadlineCardBinder() {
+    }
+
+    static void renderGroupedSections(
+            @NonNull Context context,
+            @NonNull LinearLayout container,
+            @NonNull List<DeadlineRecord> records,
+            @NonNull OnDeadlineClickListener clickListener
+    ) {
+        container.removeAllViews();
+
+        List<DeadlineRecord> dueToday = new ArrayList<>();
+        List<DeadlineRecord> overdue = new ArrayList<>();
+        List<DeadlineRecord> upcoming = new ArrayList<>();
+        List<DeadlineRecord> completed = new ArrayList<>();
+
+        for (DeadlineRecord record : records) {
+            String status = record.getStatus();
+            if (DeadlineRecord.STATUS_PAID.equals(status)) {
+                completed.add(record);
+            } else if (DeadlineRecord.STATUS_OVERDUE.equals(status)) {
+                overdue.add(record);
+            } else if (DeadlineRecord.STATUS_DUE_TODAY.equals(status)) {
+                dueToday.add(record);
+            } else {
+                upcoming.add(record);
+            }
+        }
+
+        LayoutInflater inflater = LayoutInflater.from(context);
+        int cardSpacing = context.getResources().getDimensionPixelSize(R.dimen.duevia_space_sm);
+        int sectionTopSpacing = context.getResources().getDimensionPixelSize(R.dimen.duevia_space_md);
+
+        boolean hasRenderedSection = false;
+        hasRenderedSection |= appendSection(
+                context, inflater, container,
+                context.getString(R.string.section_due_today_count, dueToday.size()),
+                dueToday, cardSpacing, hasRenderedSection ? sectionTopSpacing : 0, clickListener);
+        hasRenderedSection |= appendSection(
+                context, inflater, container,
+                context.getString(R.string.section_overdue_count, overdue.size()),
+                overdue, cardSpacing, hasRenderedSection ? sectionTopSpacing : 0, clickListener);
+        hasRenderedSection |= appendSection(
+                context, inflater, container,
+                context.getString(R.string.section_upcoming_count, upcoming.size()),
+                upcoming, cardSpacing, hasRenderedSection ? sectionTopSpacing : 0, clickListener);
+        appendSection(
+                context, inflater, container,
+                context.getString(R.string.section_completed_count, completed.size()),
+                completed, cardSpacing, hasRenderedSection ? sectionTopSpacing : 0, clickListener);
+    }
+
+    private static boolean appendSection(
+            @NonNull Context context,
+            @NonNull LayoutInflater inflater,
+            @NonNull LinearLayout container,
+            @NonNull String headerTitle,
+            @NonNull List<DeadlineRecord> items,
+            int cardSpacing,
+            int topSpacing,
+            @NonNull OnDeadlineClickListener clickListener
+    ) {
+        if (items.isEmpty()) {
+            return false;
+        }
+
+        TextView header = new TextView(context);
+        header.setText(headerTitle);
+        header.setTextAppearance(R.style.TextAppearance_Duevia_SectionTitle);
+        header.setTextColor(ContextCompat.getColor(context, R.color.duevia_on_surface));
+
+        LinearLayout.LayoutParams headerParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        headerParams.topMargin = topSpacing;
+        headerParams.bottomMargin = cardSpacing;
+        container.addView(header, headerParams);
+
+        for (DeadlineRecord record : items) {
+            View card = inflater.inflate(R.layout.view_due_item_card, container, false);
+            bind(context, card, record);
+            card.setOnClickListener(v -> clickListener.onDeadlineClick(record));
+
+            LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            cardParams.bottomMargin = cardSpacing;
+            container.addView(card, cardParams);
+        }
+        return true;
     }
 
     static void bind(@NonNull Context context, @NonNull View card, @NonNull DeadlineRecord record) {

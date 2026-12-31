@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -120,28 +119,20 @@ public class MyDeadlinesFragment extends Fragment {
         listContainer.setVisibility(View.VISIBLE);
         emptyStateView.setVisibility(View.GONE);
 
-        LayoutInflater inflater = LayoutInflater.from(requireContext());
-        int spacing = getResources().getDimensionPixelSize(R.dimen.duevia_space_sm);
-
-        for (DeadlineRecord record : filtered) {
-            View card = inflater.inflate(R.layout.view_due_item_card, listContainer, false);
-            DeadlineCardBinder.bind(requireContext(), card, record);
-
-            card.setOnClickListener(v -> showRecordActions(record));
-
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-            );
-            params.bottomMargin = spacing;
-            listContainer.addView(card, params);
-        }
+        DeadlineCardBinder.renderGroupedSections(
+                requireContext(),
+                listContainer,
+                filtered,
+                this::showRecordActions
+        );
     }
 
     private boolean matchesStatus(@NonNull DeadlineRecord record) {
         String status = record.getStatus();
         if (currentStatusFilterId == R.id.chip_all) {
             return true;
+        } else if (currentStatusFilterId == R.id.chip_due_today) {
+            return DeadlineRecord.STATUS_DUE_TODAY.equals(status);
         } else if (currentStatusFilterId == R.id.chip_upcoming) {
             return DeadlineRecord.STATUS_UPCOMING.equals(status)
                     || DeadlineRecord.STATUS_DUE_SOON.equals(status);
@@ -217,7 +208,10 @@ public class MyDeadlinesFragment extends Fragment {
                             ((MainActivity) getActivity()).openEditDeadline(record.getId());
                         }
                     } else if (which == 1) {
-                        record.setStatus(isPaid ? DeadlineRecord.STATUS_UPCOMING : DeadlineRecord.STATUS_PAID);
+                        String nextStatus = isPaid
+                                ? DeadlineDatabaseHelper.resolveAutomaticStatus(record.getDueDate(), DeadlineRecord.STATUS_UPCOMING)
+                                : DeadlineRecord.STATUS_PAID;
+                        record.setStatus(nextStatus);
                         dbHelper.updateDeadline(record);
                         DeadlineReminderScheduler.scheduleReminder(requireContext(), record);
                         renderFilteredList();
