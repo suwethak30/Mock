@@ -1,6 +1,9 @@
 package com.duevia.app.ui;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -17,16 +20,20 @@ import com.duevia.app.model.DeadlineRecord;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class MyDeadlinesFragment extends Fragment {
 
     private DeadlineDatabaseHelper dbHelper;
     private LinearLayout listContainer;
     private View emptyStateView;
-    private int currentFilterId = R.id.chip_all;
+    private int currentStatusFilterId = R.id.chip_all;
+    private int currentCategoryFilterId = R.id.chip_cat_all;
+    private String searchQuery = "";
 
     public MyDeadlinesFragment() {
         super(R.layout.fragment_my_deadlines);
@@ -51,9 +58,32 @@ public class MyDeadlinesFragment extends Fragment {
             }
         });
 
-        ChipGroup chipGroup = view.findViewById(R.id.chip_group_deadlines);
-        chipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            currentFilterId = checkedIds.isEmpty() ? R.id.chip_all : checkedIds.get(0);
+        TextInputEditText searchInput = view.findViewById(R.id.edit_search_deadlines);
+        searchInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                searchQuery = s == null ? "" : s.toString().trim().toLowerCase(Locale.getDefault());
+                renderFilteredList();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+        ChipGroup statusChipGroup = view.findViewById(R.id.chip_group_deadlines);
+        statusChipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            currentStatusFilterId = checkedIds.isEmpty() ? R.id.chip_all : checkedIds.get(0);
+            renderFilteredList();
+        });
+
+        ChipGroup categoryChipGroup = view.findViewById(R.id.chip_group_deadline_categories);
+        categoryChipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            currentCategoryFilterId = checkedIds.isEmpty() ? R.id.chip_cat_all : checkedIds.get(0);
             renderFilteredList();
         });
 
@@ -73,17 +103,10 @@ public class MyDeadlinesFragment extends Fragment {
         List<DeadlineRecord> filtered = new ArrayList<>();
 
         for (DeadlineRecord record : allDeadlines) {
-            String status = record.getStatus();
-            if (currentFilterId == R.id.chip_all) {
-                filtered.add(record);
-            } else if (currentFilterId == R.id.chip_upcoming
-                    && (DeadlineRecord.STATUS_UPCOMING.equals(status) || DeadlineRecord.STATUS_DUE_SOON.equals(status))) {
-                filtered.add(record);
-            } else if (currentFilterId == R.id.chip_overdue && DeadlineRecord.STATUS_OVERDUE.equals(status)) {
-                filtered.add(record);
-            } else if (currentFilterId == R.id.chip_paid && DeadlineRecord.STATUS_PAID.equals(status)) {
-                filtered.add(record);
+            if (!matchesStatus(record) || !matchesCategory(record) || !matchesSearch(record)) {
+                continue;
             }
+            filtered.add(record);
         }
 
         listContainer.removeAllViews();
@@ -112,6 +135,67 @@ public class MyDeadlinesFragment extends Fragment {
             params.bottomMargin = spacing;
             listContainer.addView(card, params);
         }
+    }
+
+    private boolean matchesStatus(@NonNull DeadlineRecord record) {
+        String status = record.getStatus();
+        if (currentStatusFilterId == R.id.chip_all) {
+            return true;
+        } else if (currentStatusFilterId == R.id.chip_upcoming) {
+            return DeadlineRecord.STATUS_UPCOMING.equals(status)
+                    || DeadlineRecord.STATUS_DUE_SOON.equals(status);
+        } else if (currentStatusFilterId == R.id.chip_overdue) {
+            return DeadlineRecord.STATUS_OVERDUE.equals(status);
+        } else if (currentStatusFilterId == R.id.chip_paid) {
+            return DeadlineRecord.STATUS_PAID.equals(status);
+        }
+        return true;
+    }
+
+    private boolean matchesCategory(@NonNull DeadlineRecord record) {
+        if (currentCategoryFilterId == R.id.chip_cat_all) {
+            return true;
+        }
+        String selectedCategory = resolveSelectedCategory();
+        return selectedCategory != null
+                && record.getCategory() != null
+                && selectedCategory.equalsIgnoreCase(record.getCategory().trim());
+    }
+
+    @Nullable
+    private String resolveSelectedCategory() {
+        if (currentCategoryFilterId == R.id.chip_cat_tax) {
+            return getString(R.string.filter_gov_tax);
+        } else if (currentCategoryFilterId == R.id.chip_cat_identity) {
+            return getString(R.string.filter_gov_identity);
+        } else if (currentCategoryFilterId == R.id.chip_cat_transport) {
+            return getString(R.string.filter_gov_transport);
+        } else if (currentCategoryFilterId == R.id.chip_cat_utilities) {
+            return getString(R.string.filter_gov_utilities);
+        } else if (currentCategoryFilterId == R.id.chip_cat_subscriptions) {
+            return getString(R.string.category_subscriptions);
+        } else if (currentCategoryFilterId == R.id.chip_cat_personal) {
+            return getString(R.string.category_personal);
+        }
+        return null;
+    }
+
+    private boolean matchesSearch(@NonNull DeadlineRecord record) {
+        if (TextUtils.isEmpty(searchQuery)) {
+            return true;
+        }
+        String haystack = (safe(record.getTitle()) + " "
+                + safe(record.getCategory()) + " "
+                + safe(record.getDescription()) + " "
+                + safe(record.getNotes()) + " "
+                + safe(record.getDueDate()))
+                .toLowerCase(Locale.getDefault());
+        return haystack.contains(searchQuery);
+    }
+
+    @NonNull
+    private String safe(@Nullable String value) {
+        return value == null ? "" : value;
     }
 
     private void showRecordActions(@NonNull DeadlineRecord record) {
