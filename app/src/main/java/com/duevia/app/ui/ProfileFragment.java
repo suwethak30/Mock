@@ -67,6 +67,6 @@ public class ProfileFragment extends Fragment {
 
         activeView.setText(String.valueOf(active));
         completedView.setText(String.valueOf(completed));
-        alertsView.setText("3");
+        alertsView.setText(String.valueOf(active));
     }
 }

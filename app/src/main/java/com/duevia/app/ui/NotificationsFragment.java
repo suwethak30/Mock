@@ -17,12 +17,20 @@ import com.duevia.app.MainActivity;
 import com.duevia.app.R;
 import com.duevia.app.data.DeadlineDatabaseHelper;
 import com.duevia.app.model.DeadlineRecord;
+import com.duevia.app.reminder.DeadlineReminderScheduler;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.snackbar.Snackbar;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class NotificationsFragment extends Fragment {
 
     private DeadlineDatabaseHelper dbHelper;
+    private LinearLayout container;
+    private View emptyStateView;
+    private boolean showOnlyActive = true;
 
     public NotificationsFragment() {
         super(R.layout.fragment_notifications);
@@ -33,6 +41,23 @@ public class NotificationsFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         dbHelper = new DeadlineDatabaseHelper(requireContext());
+        container = view.findViewById(R.id.container_notifications);
+        emptyStateView = view.findViewById(R.id.empty_notifications);
+
+        TextView emptyTitle = emptyStateView.findViewById(R.id.text_empty_title);
+        TextView emptySubtitle = emptyStateView.findViewById(R.id.text_empty_subtitle);
+        View emptyAction = emptyStateView.findViewById(R.id.btn_empty_action);
+        emptyTitle.setText(R.string.notifications_empty_title);
+        emptySubtitle.setText(R.string.notifications_empty_subtitle);
+        emptyAction.setVisibility(View.GONE);
+
+        ChipGroup chipGroup = view.findViewById(R.id.chip_group_notifications);
+        chipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            int checkedId = checkedIds.isEmpty() ? R.id.chip_notif_active : checkedIds.get(0);
+            showOnlyActive = checkedId == R.id.chip_notif_active;
+            renderReminders(view);
+        });
+
         renderReminders(view);
     }
 
@@ -44,51 +69,86 @@ public class NotificationsFragment extends Fragment {
         }
     }
 
-    private void renderReminders(@NonNull View view) {
-        LinearLayout container = view.findViewById(R.id.container_notifications);
-        container.removeAllViews();
+    private void renderReminders(@NonNull View root) {
+        List<DeadlineRecord> allRecords = dbHelper.getAllDeadlines();
+        List<DeadlineRecord> visible = new ArrayList<>();
+        for (DeadlineRecord record : allRecords) {
+            if (!showOnlyActive || !DeadlineRecord.STATUS_PAID.equals(record.getStatus())) {
+                visible.add(record);
+            }
+        }
 
-        List<DeadlineRecord> records = dbHelper.getAllDeadlines();
+        container.removeAllViews();
+        if (visible.isEmpty()) {
+            container.setVisibility(View.GONE);
+            emptyStateView.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        container.setVisibility(View.VISIBLE);
+        emptyStateView.setVisibility(View.GONE);
+
         LayoutInflater inflater = LayoutInflater.from(requireContext());
         int spacing = getResources().getDimensionPixelSize(R.dimen.duevia_space_sm);
 
-        for (DeadlineRecord record : records) {
-            View card = inflater.inflate(R.layout.view_due_item_card, container, false);
+        for (DeadlineRecord record : visible) {
+            View card = inflater.inflate(R.layout.view_notification_card, container, false);
 
-            ImageView iconView = card.findViewById(R.id.image_due_icon);
-            TextView titleView = card.findViewById(R.id.text_due_title);
-            TextView subtitleView = card.findViewById(R.id.text_due_subtitle);
-            TextView timeView = card.findViewById(R.id.text_due_amount);
-            TextView statusView = card.findViewById(R.id.text_due_status);
+            ImageView iconView = card.findViewById(R.id.image_notif_icon);
+            TextView titleView = card.findViewById(R.id.text_notif_title);
+            TextView metaView = card.findViewById(R.id.text_notif_meta);
+            TextView scheduleView = card.findViewById(R.id.text_notif_schedule);
+            TextView badgeView = card.findViewById(R.id.text_notif_badge);
+            MaterialButton toggleButton = card.findViewById(R.id.btn_notif_toggle_complete);
 
             boolean isPaid = DeadlineRecord.STATUS_PAID.equals(record.getStatus());
             boolean isOverdue = DeadlineRecord.STATUS_OVERDUE.equals(record.getStatus());
+            boolean isDueToday = DeadlineRecord.STATUS_DUE_TODAY.equals(record.getStatus());
 
             iconView.setImageResource(isPaid
                     ? R.drawable.ic_check_circle
                     : (isOverdue ? R.drawable.ic_warning : R.drawable.ic_notifications));
 
             titleView.setText(record.getTitle());
-            subtitleView.setText(isPaid
+            metaView.setText(getString(
+                    R.string.reminder_notification_summary,
+                    record.getCategory(),
+                    record.getDueDate(),
+                    record.getPriority()
+            ));
+            scheduleView.setText(isPaid
                     ? getString(R.string.status_paid)
-                    : getString(R.string.reminder_notification_summary,
-                    record.getCategory(), record.getDueDate(), record.getPriority()));
-            timeView.setText(isPaid
-                    ? record.getDueDate()
                     : getString(R.string.reminder_scheduled_label));
 
-            int badgeRes = isPaid ? R.string.notif_status_done
-                    : (isOverdue ? R.string.notif_status_new : R.string.notif_status_info);
-            int textColorRes = isPaid ? R.color.duevia_status_paid
-                    : (isOverdue ? R.color.duevia_status_overdue : R.color.duevia_status_upcoming);
-            int bgColorRes = isPaid ? R.color.duevia_status_paid_container
-                    : (isOverdue ? R.color.duevia_status_overdue_container : R.color.duevia_status_upcoming_container);
+            int badgeRes;
+            int textColorRes;
+            int bgColorRes;
+            if (isPaid) {
+                badgeRes = R.string.notif_status_done;
+                textColorRes = R.color.duevia_status_paid;
+                bgColorRes = R.color.duevia_status_paid_container;
+            } else if (isOverdue) {
+                badgeRes = R.string.notif_status_new;
+                textColorRes = R.color.duevia_status_overdue;
+                bgColorRes = R.color.duevia_status_overdue_container;
+            } else if (isDueToday) {
+                badgeRes = R.string.notif_status_today;
+                textColorRes = R.color.duevia_status_due_soon;
+                bgColorRes = R.color.duevia_status_due_soon_container;
+            } else {
+                badgeRes = R.string.notif_status_info;
+                textColorRes = R.color.duevia_status_upcoming;
+                bgColorRes = R.color.duevia_status_upcoming_container;
+            }
 
-            statusView.setText(badgeRes);
-            statusView.setTextColor(ContextCompat.getColor(requireContext(), textColorRes));
-            statusView.setBackgroundTintList(
+            badgeView.setText(badgeRes);
+            badgeView.setTextColor(ContextCompat.getColor(requireContext(), textColorRes));
+            badgeView.setBackgroundTintList(
                     ColorStateList.valueOf(ContextCompat.getColor(requireContext(), bgColorRes))
             );
+
+            toggleButton.setText(isPaid ? R.string.action_reopen : R.string.action_mark_completed);
+            toggleButton.setOnClickListener(v -> toggleDeadlineCompletion(root, record));
 
             card.setOnClickListener(v -> {
                 if (getActivity() instanceof MainActivity) {
@@ -103,5 +163,25 @@ public class NotificationsFragment extends Fragment {
             params.bottomMargin = spacing;
             container.addView(card, params);
         }
+    }
+
+    private void toggleDeadlineCompletion(@NonNull View root, @NonNull DeadlineRecord record) {
+        boolean wasPaid = DeadlineRecord.STATUS_PAID.equals(record.getStatus());
+        if (wasPaid) {
+            String restoredStatus = DeadlineDatabaseHelper.resolveAutomaticStatus(
+                    record.getDueDate(),
+                    DeadlineRecord.STATUS_UPCOMING
+            );
+            record.setStatus(restoredStatus);
+            dbHelper.updateDeadline(record);
+            DeadlineReminderScheduler.scheduleReminder(requireContext(), record);
+            Snackbar.make(root, getString(R.string.msg_reopened_deadline, record.getTitle()), Snackbar.LENGTH_SHORT).show();
+        } else {
+            record.setStatus(DeadlineRecord.STATUS_PAID);
+            dbHelper.updateDeadline(record);
+            DeadlineReminderScheduler.cancelReminder(requireContext(), record.getId());
+            Snackbar.make(root, getString(R.string.msg_marked_completed, record.getTitle()), Snackbar.LENGTH_SHORT).show();
+        }
+        renderReminders(root);
     }
 }
