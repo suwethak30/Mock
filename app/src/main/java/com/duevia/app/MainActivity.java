@@ -133,6 +133,14 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        findViewById(R.id.main).post(() ->
+                DeadlineReminderScheduler.showDueTodayPopupsIfNeeded(
+                        new DeadlineDatabaseHelper(this).getAllDeadlines()));
+    }
+
     public void openAddDeadline() {
         addDeadlineLauncher.launch(new Intent(this, AddDeadlineActivity.class));
     }

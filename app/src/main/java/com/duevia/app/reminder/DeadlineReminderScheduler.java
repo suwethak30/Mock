@@ -9,6 +9,7 @@ import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 
+import com.duevia.app.DueviaApplication;
 import com.duevia.app.model.DeadlineRecord;
 
 import java.text.ParseException;
@@ -32,6 +33,37 @@ public final class DeadlineReminderScheduler {
     public static void scheduleAllActive(@NonNull Context context, @NonNull List<DeadlineRecord> records) {
         for (DeadlineRecord record : records) {
             scheduleReminder(context, record);
+        }
+    }
+
+    /**
+     * Shows an in-app popup reminder when the app is opened on a deadline's due date.
+     */
+    public static void showDueTodayPopupsIfNeeded(@NonNull List<DeadlineRecord> records) {
+        if (!DueviaApplication.isAppInForeground()) {
+            return;
+        }
+        String todayText = new SimpleDateFormat("MMM d, yyyy", Locale.getDefault())
+                .format(Calendar.getInstance().getTime());
+
+        for (DeadlineRecord record : records) {
+            if (DeadlineRecord.STATUS_PAID.equals(record.getStatus())) {
+                continue;
+            }
+            if (DueviaApplication.hasShownPopupInSession(record.getId())) {
+                continue;
+            }
+            if (!TextUtils.isEmpty(record.getDueDate())
+                    && todayText.equalsIgnoreCase(record.getDueDate().trim())) {
+                DueviaApplication.showForegroundReminderPopup(
+                        record.getId(),
+                        record.getTitle(),
+                        record.getCategory(),
+                        record.getDueDate(),
+                        record.getPriority(),
+                        record.getDescription()
+                );
+            }
         }
     }
 

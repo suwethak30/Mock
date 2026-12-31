@@ -17,6 +17,7 @@ import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
 import com.duevia.app.AddDeadlineActivity;
+import com.duevia.app.DueviaApplication;
 import com.duevia.app.MainActivity;
 import com.duevia.app.R;
 
@@ -48,14 +49,6 @@ public class DeadlineReminderReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(@NonNull Context context, @NonNull Intent intent) {
-        ensureNotificationChannel(context);
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
-                != PackageManager.PERMISSION_GRANTED) {
-            return;
-        }
-
         long deadlineId = intent.getLongExtra(EXTRA_DEADLINE_ID, -1);
         String title = intent.getStringExtra(EXTRA_TITLE);
         String category = intent.getStringExtra(EXTRA_CATEGORY);
@@ -65,6 +58,20 @@ public class DeadlineReminderReceiver extends BroadcastReceiver {
 
         if (TextUtils.isEmpty(title)) {
             title = context.getString(R.string.app_name);
+        }
+
+        if (DueviaApplication.isAppInForeground()
+                && DueviaApplication.showForegroundReminderPopup(
+                        deadlineId, title, category, dueDate, priority, description)) {
+            return;
+        }
+
+        ensureNotificationChannel(context);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            return;
         }
 
         String summary = context.getString(
