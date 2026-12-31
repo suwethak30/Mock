@@ -14,6 +14,7 @@ import android.text.TextUtils;
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
+import androidx.core.app.TaskStackBuilder;
 import androidx.core.content.ContextCompat;
 
 import com.duevia.app.AddDeadlineActivity;
@@ -96,17 +97,25 @@ public class DeadlineReminderReceiver extends BroadcastReceiver {
 
         String bigText = TextUtils.isEmpty(description) ? summary : summary + "\n" + description;
 
-        Intent tapIntent = deadlineId > 0
-                ? AddDeadlineActivity.createEditIntent(context, deadlineId)
-                : new Intent(context, MainActivity.class);
-        tapIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-
-        PendingIntent contentIntent = PendingIntent.getActivity(
-                context,
-                (int) (deadlineId > 0 ? deadlineId : 0),
-                tapIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
-        );
+        PendingIntent contentIntent;
+        if (deadlineId > 0) {
+            Intent editIntent = AddDeadlineActivity.createEditIntent(context, deadlineId);
+            contentIntent = TaskStackBuilder.create(context)
+                    .addNextIntentWithParentStack(editIntent)
+                    .getPendingIntent(
+                            (int) (deadlineId % Integer.MAX_VALUE),
+                            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                    );
+        } else {
+            Intent mainIntent = new Intent(context, MainActivity.class);
+            mainIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            contentIntent = PendingIntent.getActivity(
+                    context,
+                    0,
+                    mainIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+            );
+        }
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notifications)
