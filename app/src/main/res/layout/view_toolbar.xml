@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.appbar.MaterialToolbar xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/toolbar"
+    style="@style/Widget.Duevia.Toolbar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="?attr/actionBarSize"
+    app:subtitle="@string/tagline"
+    app:title="@string/app_name">
+
+    <ImageButton
+        android:id="@+id/btn_toolbar_notifications"
+        android:layout_width="@dimen/duevia_touch_target"
+        android:layout_height="@dimen/duevia_touch_target"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="@dimen/duevia_space_sm"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/notifications_description"
+        android:src="@drawable/ic_notifications" />
+
+</com.google.android.material.appbar.MaterialToolbar>

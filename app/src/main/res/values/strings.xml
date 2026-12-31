@@ -1,10 +1,31 @@
 <resources>
     <string name="app_name">Duevia</string>
     <string name="tagline">Stay ahead of every due date</string>
+
+    <!-- Summary & Stats -->
     <string name="summary_title">Upcoming Dues</string>
+    <string name="summary_badge_ready">On Track</string>
     <string name="summary_count_placeholder">0</string>
     <string name="summary_subtitle">All caught up for now</string>
+    <string name="stat_due_soon_label">Due Soon</string>
+    <string name="stat_overdue_label">Overdue</string>
+    <string name="stat_paid_label">Paid</string>
+    <string name="stat_zero">0</string>
+
+    <!-- Sections & Actions -->
+    <string name="section_recent_dues">Scheduled Dues</string>
+    <string name="action_see_all">See all</string>
+    <string name="action_add_first">Add Due</string>
+    <string name="add_due_description">Add due item</string>
+    <string name="notifications_description">Notifications</string>
+
+    <!-- Empty State -->
     <string name="empty_title">No dues scheduled yet</string>
     <string name="empty_subtitle">Add bills, tasks, or reminders to keep everything organized in one place.</string>
-    <string name="add_due_description">Add due item</string>
+
+    <!-- Reusable Card Placeholders -->
+    <string name="due_item_title_placeholder">Due title</string>
+    <string name="due_item_subtitle_placeholder">Due date</string>
+    <string name="due_item_amount_placeholder">$0.00</string>
+    <string name="due_item_status_placeholder">Upcoming</string>
 </resources>

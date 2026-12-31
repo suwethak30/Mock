@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/card_due_item"
+    style="@style/Widget.Duevia.Card.Outlined"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/duevia_card_padding">
+
+        <FrameLayout
+            android:id="@+id/container_due_icon"
+            android:layout_width="@dimen/duevia_icon_container"
+            android:layout_height="@dimen/duevia_icon_container"
+            android:background="@drawable/bg_icon_container">
+
+            <ImageView
+                android:id="@+id/image_due_icon"
+                android:layout_width="@dimen/duevia_icon_md"
+                android:layout_height="@dimen/duevia_icon_md"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_calendar_due" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/duevia_space_md"
+            android:layout_marginEnd="@dimen/duevia_space_sm"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_due_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/due_item_title_placeholder"
+                android:textAppearance="@style/TextAppearance.Duevia.CardTitle"
+                android:textColor="?attr/colorOnSurface"
+                tools:text="Internet Bill" />
+
+            <TextView
+                android:id="@+id/text_due_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/duevia_space_xxs"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/due_item_subtitle_placeholder"
+                android:textAppearance="@style/TextAppearance.Duevia.Caption"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                tools:text="Due in 3 days" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_due_amount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/due_item_amount_placeholder"
+                android:textAppearance="@style/TextAppearance.Duevia.CardAmount"
+                android:textColor="?attr/colorOnSurface"
+                tools:text="$49.99" />
+
+            <TextView
+                android:id="@+id/text_due_status"
+                style="@style/Widget.Duevia.StatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/duevia_space_xs"
+                android:text="@string/due_item_status_placeholder"
+                android:textColor="?attr/colorOnSecondaryContainer" />
+
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="@dimen/duevia_icon_sm"
+            android:layout_height="@dimen/duevia_icon_sm"
+            android:layout_marginStart="@dimen/duevia_space_xs"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_chevron_right" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="@dimen/duevia_space_xs">
+
+    <TextView
+        android:id="@+id/text_section_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="@string/section_recent_dues"
+        android:textAppearance="@style/TextAppearance.Duevia.SectionTitle"
+        android:textColor="?attr/colorOnSurface" />
+
+    <TextView
+        android:id="@+id/text_section_action"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:paddingHorizontal="@dimen/duevia_space_xs"
+        android:paddingVertical="@dimen/duevia_space_xs"
+        android:text="@string/action_see_all"
+        android:textAppearance="@style/TextAppearance.Duevia.Action"
+        android:textColor="?attr/colorPrimary" />
+
+</LinearLayout>
