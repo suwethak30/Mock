@@ -59,7 +59,11 @@ final class DeadlineCardBinder {
         int textColorRes;
         int bgColorRes;
 
-        if (DeadlineRecord.STATUS_DUE_SOON.equals(status)) {
+        if (DeadlineRecord.STATUS_DUE_TODAY.equals(status)) {
+            textRes = R.string.status_due_today;
+            textColorRes = R.color.duevia_status_due_soon;
+            bgColorRes = R.color.duevia_status_due_soon_container;
+        } else if (DeadlineRecord.STATUS_DUE_SOON.equals(status)) {
             textRes = R.string.status_due_soon;
             textColorRes = R.color.duevia_status_due_soon;
             bgColorRes = R.color.duevia_status_due_soon_container;

@@ -3,6 +3,7 @@ package com.duevia.app.model;
 public class DeadlineRecord {
 
     public static final String STATUS_UPCOMING = "UPCOMING";
+    public static final String STATUS_DUE_TODAY = "DUE_TODAY";
     public static final String STATUS_DUE_SOON = "DUE_SOON";
     public static final String STATUS_OVERDUE = "OVERDUE";
     public static final String STATUS_PAID = "PAID";

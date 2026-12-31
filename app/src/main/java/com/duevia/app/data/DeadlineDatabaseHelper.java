@@ -11,8 +11,13 @@ import androidx.annotation.Nullable;
 
 import com.duevia.app.model.DeadlineRecord;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 public class DeadlineDatabaseHelper extends SQLiteOpenHelper {
 
@@ -106,6 +111,7 @@ public class DeadlineDatabaseHelper extends SQLiteOpenHelper {
     }
 
     public long insertDeadline(@NonNull DeadlineRecord record) {
+        record.setStatus(resolveAutomaticStatus(record.getDueDate(), record.getStatus()));
         SQLiteDatabase db = getWritableDatabase();
         long id = insertInternal(db, record);
         record.setId(id);
@@ -115,7 +121,7 @@ public class DeadlineDatabaseHelper extends SQLiteOpenHelper {
     @NonNull
     public List<DeadlineRecord> getAllDeadlines() {
         List<DeadlineRecord> results = new ArrayList<>();
-        SQLiteDatabase db = getReadableDatabase();
+        SQLiteDatabase db = getWritableDatabase();
         try (Cursor cursor = db.query(
                 TABLE_DEADLINES,
                 null,
@@ -126,10 +132,64 @@ public class DeadlineDatabaseHelper extends SQLiteOpenHelper {
                 COL_ID + " DESC"
         )) {
             while (cursor.moveToNext()) {
-                results.add(fromCursor(cursor));
+                DeadlineRecord record = fromCursor(cursor);
+                String computedStatus = resolveAutomaticStatus(record.getDueDate(), record.getStatus());
+                if (!computedStatus.equals(record.getStatus())) {
+                    record.setStatus(computedStatus);
+                    ContentValues statusUpdate = new ContentValues();
+                    statusUpdate.put(COL_STATUS, computedStatus);
+                    db.update(
+                            TABLE_DEADLINES,
+                            statusUpdate,
+                            COL_ID + " = ?",
+                            new String[]{String.valueOf(record.getId())}
+                    );
+                }
+                results.add(record);
             }
         }
         return results;
+    }
+
+    @NonNull
+    public static String resolveAutomaticStatus(@Nullable String dueDateText, @Nullable String currentStatus) {
+        if (DeadlineRecord.STATUS_PAID.equals(currentStatus)) {
+            return DeadlineRecord.STATUS_PAID;
+        }
+        if (dueDateText == null || dueDateText.trim().isEmpty()) {
+            return DeadlineRecord.STATUS_UPCOMING;
+        }
+        SimpleDateFormat parser = new SimpleDateFormat("MMM d, yyyy", Locale.getDefault());
+        try {
+            Date parsed = parser.parse(dueDateText.trim());
+            if (parsed == null) {
+                return DeadlineRecord.STATUS_UPCOMING;
+            }
+            Calendar dueCal = Calendar.getInstance();
+            dueCal.setTime(parsed);
+            normalizeToStartOfDay(dueCal);
+
+            Calendar todayCal = Calendar.getInstance();
+            normalizeToStartOfDay(todayCal);
+
+            int comparison = dueCal.compareTo(todayCal);
+            if (comparison < 0) {
+                return DeadlineRecord.STATUS_OVERDUE;
+            } else if (comparison == 0) {
+                return DeadlineRecord.STATUS_DUE_TODAY;
+            } else {
+                return DeadlineRecord.STATUS_UPCOMING;
+            }
+        } catch (ParseException e) {
+            return DeadlineRecord.STATUS_UPCOMING;
+        }
+    }
+
+    private static void normalizeToStartOfDay(@NonNull Calendar cal) {
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
     }
 
     @Nullable

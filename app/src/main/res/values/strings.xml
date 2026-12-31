@@ -33,9 +33,10 @@
     <string name="quick_action_alerts">Alerts</string>
     <string name="summary_subtitle_upcoming">%1$d due items scheduled this month</string>
     <string name="status_due_soon">Due Soon</string>
+    <string name="status_due_today">Due Today</string>
     <string name="status_upcoming">Upcoming</string>
     <string name="status_overdue">Overdue</string>
-    <string name="status_paid">Paid</string>
+    <string name="status_paid">Completed</string>
     <string name="msg_add_due_coming_soon">Add due form will open here</string>
     <string name="msg_deadline_selected">Selected: %1$s</string>
 
@@ -44,9 +45,9 @@
     <string name="summary_badge_ready">On Track</string>
     <string name="summary_count_placeholder">0</string>
     <string name="summary_subtitle">All caught up for now</string>
-    <string name="stat_due_soon_label">Due Soon</string>
+    <string name="stat_due_soon_label">Due Today</string>
     <string name="stat_overdue_label">Overdue</string>
-    <string name="stat_paid_label">Paid</string>
+    <string name="stat_paid_label">Completed</string>
     <string name="stat_zero">0</string>
 
     <!-- Sections & Actions -->
@@ -134,9 +135,14 @@
     <!-- My Deadlines Filters -->
     <string name="search_deadlines_hint">Search deadlines, notes, or categories</string>
     <string name="filter_all">All</string>
+    <string name="filter_due_today">Due Today</string>
     <string name="filter_upcoming">Upcoming</string>
     <string name="filter_overdue">Overdue</string>
-    <string name="filter_paid">Paid</string>
+    <string name="filter_paid">Completed</string>
+    <string name="section_due_today_count">Due Today (%1$d)</string>
+    <string name="section_overdue_count">Overdue (%1$d)</string>
+    <string name="section_upcoming_count">Upcoming (%1$d)</string>
+    <string name="section_completed_count">Completed (%1$d)</string>
     <string name="filter_all_categories">All Categories</string>
     <string name="category_personal">Personal</string>
     <string name="deadlines_empty_filtered_title">No matching deadlines</string>

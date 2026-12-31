@@ -190,6 +190,10 @@ public class AddDeadlineActivity extends AppCompatActivity {
         }
 
         boolean isEdit = editingId > 0;
+        String resolvedStatus = DeadlineDatabaseHelper.resolveAutomaticStatus(
+                date,
+                isEdit ? editingStatus : DeadlineRecord.STATUS_UPCOMING
+        );
         DeadlineRecord record = new DeadlineRecord(
                 isEdit ? editingId : 0,
                 title,
@@ -198,7 +202,7 @@ public class AddDeadlineActivity extends AppCompatActivity {
                 date,
                 priority,
                 notes,
-                isEdit ? editingStatus : DeadlineRecord.STATUS_UPCOMING
+                resolvedStatus
         );
 
         if (isEdit) {
