@@ -20,6 +20,7 @@ import com.duevia.app.AddDeadlineActivity;
 import com.duevia.app.DueviaApplication;
 import com.duevia.app.MainActivity;
 import com.duevia.app.R;
+import com.duevia.app.data.DeadlineDatabaseHelper;
 
 public class DeadlineReminderReceiver extends BroadcastReceiver {
 
@@ -43,12 +44,24 @@ public class DeadlineReminderReceiver extends BroadcastReceiver {
                     NotificationManager.IMPORTANCE_HIGH
             );
             channel.setDescription(context.getString(R.string.reminder_channel_description));
+            channel.enableLights(true);
+            channel.enableVibration(true);
+            channel.setShowBadge(true);
             manager.createNotificationChannel(channel);
         }
     }
 
     @Override
     public void onReceive(@NonNull Context context, @NonNull Intent intent) {
+        if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {
+            ensureNotificationChannel(context);
+            DeadlineReminderScheduler.scheduleAllActive(
+                    context,
+                    new DeadlineDatabaseHelper(context).getAllDeadlines()
+            );
+            return;
+        }
+
         long deadlineId = intent.getLongExtra(EXTRA_DEADLINE_ID, -1);
         String title = intent.getStringExtra(EXTRA_TITLE);
         String category = intent.getStringExtra(EXTRA_CATEGORY);
