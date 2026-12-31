@@ -19,6 +19,25 @@
     <string name="title_profile">Profile</string>
     <string name="subtitle_profile">Manage your Duevia preferences</string>
 
+    <!-- Home Dashboard -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="home_welcome_subtitle">Here is your Duevia overview for today</string>
+    <string name="section_quick_actions">Quick Actions</string>
+    <string name="section_upcoming_deadlines">Upcoming Deadlines</string>
+    <string name="quick_action_add">Add Due</string>
+    <string name="quick_action_explore">Explore</string>
+    <string name="quick_action_deadlines">Deadlines</string>
+    <string name="quick_action_alerts">Alerts</string>
+    <string name="summary_subtitle_upcoming">%1$d due items scheduled this month</string>
+    <string name="status_due_soon">Due Soon</string>
+    <string name="status_upcoming">Upcoming</string>
+    <string name="status_overdue">Overdue</string>
+    <string name="status_paid">Paid</string>
+    <string name="msg_add_due_coming_soon">Add due form will open here</string>
+    <string name="msg_deadline_selected">Selected: %1$s</string>
+
     <!-- Summary & Stats -->
     <string name="summary_title">Upcoming Dues</string>
     <string name="summary_badge_ready">On Track</string>
