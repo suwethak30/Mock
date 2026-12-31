@@ -165,15 +165,36 @@
     <!-- Profile -->
     <string name="profile_name_placeholder">Duevia Member</string>
     <string name="profile_email_placeholder">Local account • Offline ready</string>
+    <string name="action_edit_profile">Edit</string>
+    <string name="dialog_edit_profile_title">Edit User Details</string>
+    <string name="hint_profile_name">Display Name</string>
+    <string name="hint_profile_email">Email or Note</string>
+    <string name="msg_profile_saved">Profile updated</string>
     <string name="profile_stat_active">Active</string>
     <string name="profile_stat_completed">Completed</string>
     <string name="profile_stat_alerts">Alerts</string>
-    <string name="pref_reminders">Reminder Settings</string>
-    <string name="pref_reminders_desc">Configure alert lead times and quiet hours</string>
+    <string name="section_app_info">Application Information</string>
+    <string name="section_helpful_options">Helpful Options</string>
+    <string name="pref_reminders">Reminder Notifications</string>
+    <string name="pref_reminders_desc">Schedule 9:00 AM alerts on deadline dates</string>
     <string name="pref_appearance">Appearance</string>
-    <string name="pref_appearance_desc">Follows system light and dark theme</string>
+    <string name="pref_appearance_system">Follow System</string>
+    <string name="pref_appearance_light">Light Mode</string>
+    <string name="pref_appearance_dark">Dark Mode</string>
     <string name="pref_about">About Duevia</string>
-    <string name="pref_about_desc">Version 1.0</string>
+    <string name="pref_about_desc">Version 1.0 • com.duevia.app • Offline SQLite</string>
+    <string name="about_dialog_message">Duevia helps you stay ahead of bills, renewals, and government deadlines.\n\nVersion: 1.0\nPackage: com.duevia.app\nStorage: Local SQLite Database</string>
+    <string name="help_faq_title">Help &amp; FAQ</string>
+    <string name="help_faq_desc">How reminders, statuses, and sections work</string>
+    <string name="help_faq_message">• Statuses update automatically to Due Today, Overdue, or Upcoming based on each deadline date.\n• Reminders fire as in-app popups when Duevia is open, and as system notifications when in the background.\n• Tap any deadline or notification to edit or mark it completed.</string>
+    <string name="help_share_summary">Share Deadlines Summary</string>
+    <string name="help_share_summary_desc">Export a text overview of your saved deadlines</string>
+    <string name="share_summary_header">Duevia Deadlines Summary</string>
+    <string name="help_privacy_title">Data &amp; Privacy</string>
+    <string name="help_privacy_desc">Your records stay locally on this device</string>
+    <string name="help_privacy_message">All deadlines, notes, and profile preferences are stored locally on your device using SQLite and SharedPreferences. No data is uploaded to external servers.</string>
+    <string name="msg_reminders_enabled">Deadline reminders enabled</string>
+    <string name="msg_reminders_disabled">Deadline reminders paused</string>
     <string name="msg_pref_selected">%1$s settings coming soon</string>
 
     <!-- Empty State -->

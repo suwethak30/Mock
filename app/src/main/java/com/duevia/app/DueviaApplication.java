@@ -2,11 +2,13 @@ package com.duevia.app;
 
 import android.app.Activity;
 import android.app.Application;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -20,6 +22,9 @@ import java.util.Set;
  */
 public class DueviaApplication extends Application implements Application.ActivityLifecycleCallbacks {
 
+    public static final String PREFS_NAME = "duevia_prefs";
+    public static final String KEY_NIGHT_MODE = "key_night_mode";
+
     private static int startedActivityCount = 0;
     private static WeakReference<Activity> currentActivityRef = new WeakReference<>(null);
     private static final Set<Long> shownSessionReminderIds = new HashSet<>();
@@ -27,6 +32,9 @@ public class DueviaApplication extends Application implements Application.Activi
     @Override
     public void onCreate() {
         super.onCreate();
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        int savedMode = prefs.getInt(KEY_NIGHT_MODE, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+        AppCompatDelegate.setDefaultNightMode(savedMode);
         registerActivityLifecycleCallbacks(this);
     }
 
