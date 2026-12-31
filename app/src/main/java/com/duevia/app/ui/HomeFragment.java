@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.duevia.app.DueviaApplication;
 import com.duevia.app.MainActivity;
 import com.duevia.app.R;
 import com.duevia.app.data.DeadlineDatabaseHelper;
@@ -47,9 +48,23 @@ public class HomeFragment extends Fragment {
     }
 
     private void refreshDashboard(@NonNull View view) {
-        List<DeadlineRecord> records = dbHelper.getAllDeadlines();
-        bindStatistics(view, records);
-        bindAllSavedDeadlines(view, records);
+        View progress = view.findViewById(R.id.progress_home_loading);
+        if (progress != null) {
+            progress.setVisibility(View.VISIBLE);
+        }
+        DueviaApplication.runInBackground(() -> {
+            List<DeadlineRecord> records = dbHelper.getAllDeadlines();
+            DueviaApplication.runOnMain(() -> {
+                if (!isAdded() || getView() == null) {
+                    return;
+                }
+                if (progress != null) {
+                    progress.setVisibility(View.GONE);
+                }
+                bindStatistics(view, records);
+                bindAllSavedDeadlines(view, records);
+            });
+        });
     }
 
     private void bindWelcomeHeader(@NonNull View view) {

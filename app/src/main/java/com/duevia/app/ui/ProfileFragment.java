@@ -143,25 +143,34 @@ public class ProfileFragment extends Fragment {
     }
 
     private void bindStats(@NonNull View view) {
-        List<DeadlineRecord> records = dbHelper.getAllDeadlines();
-        int active = 0;
-        int completed = 0;
+        DueviaApplication.runInBackground(() -> {
+            List<DeadlineRecord> records = dbHelper.getAllDeadlines();
+            int activeCount = 0;
+            int completedCount = 0;
 
-        for (DeadlineRecord record : records) {
-            if (DeadlineRecord.STATUS_PAID.equals(record.getStatus())) {
-                completed++;
-            } else {
-                active++;
+            for (DeadlineRecord record : records) {
+                if (DeadlineRecord.STATUS_PAID.equals(record.getStatus())) {
+                    completedCount++;
+                } else {
+                    activeCount++;
+                }
             }
-        }
 
-        TextView activeView = view.findViewById(R.id.text_profile_active);
-        TextView completedView = view.findViewById(R.id.text_profile_completed);
-        TextView alertsView = view.findViewById(R.id.text_profile_alerts);
+            final int active = activeCount;
+            final int completed = completedCount;
+            DueviaApplication.runOnMain(() -> {
+                if (!isAdded() || getView() == null) {
+                    return;
+                }
+                TextView activeView = view.findViewById(R.id.text_profile_active);
+                TextView completedView = view.findViewById(R.id.text_profile_completed);
+                TextView alertsView = view.findViewById(R.id.text_profile_alerts);
 
-        activeView.setText(String.valueOf(active));
-        completedView.setText(String.valueOf(completed));
-        alertsView.setText(String.valueOf(active));
+                activeView.setText(String.valueOf(active));
+                completedView.setText(String.valueOf(completed));
+                alertsView.setText(String.valueOf(active));
+            });
+        });
     }
 
     private void bindSettings(@NonNull View view) {

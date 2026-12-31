@@ -40,9 +40,19 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/duevia_space_md"
+            android:accessibilityHeading="true"
             android:text="@string/section_alerts"
             android:textAppearance="@style/TextAppearance.Duevia.SectionTitle"
             android:textColor="?attr/colorOnSurface" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress_notifications_loading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/duevia_space_sm"
+            android:contentDescription="@string/loading_deadlines"
+            android:indeterminate="true"
+            android:visibility="gone" />
 
         <LinearLayout
             android:id="@+id/container_notifications"

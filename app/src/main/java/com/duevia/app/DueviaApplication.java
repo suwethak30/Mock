@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.app.Application;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
@@ -16,6 +18,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.lang.ref.WeakReference;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * Tracks whether Duevia is in the foreground and displays in-app popup reminders
@@ -30,6 +34,16 @@ public class DueviaApplication extends Application implements Application.Activi
     private static int startedActivityCount = 0;
     private static WeakReference<Activity> currentActivityRef = new WeakReference<>(null);
     private static final Set<Long> shownSessionReminderIds = new HashSet<>();
+    private static final ExecutorService dbExecutor = Executors.newSingleThreadExecutor();
+    private static final Handler mainHandler = new Handler(Looper.getMainLooper());
+
+    public static void runInBackground(@NonNull Runnable task) {
+        dbExecutor.execute(task);
+    }
+
+    public static void runOnMain(@NonNull Runnable task) {
+        mainHandler.post(task);
+    }
 
     @Override
     public void onCreate() {

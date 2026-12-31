@@ -12,6 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.duevia.app.DueviaApplication;
 import com.duevia.app.MainActivity;
 import com.duevia.app.R;
 import com.duevia.app.data.DeadlineDatabaseHelper;
@@ -99,41 +100,56 @@ public class MyDeadlinesFragment extends Fragment {
     }
 
     private void renderFilteredList() {
-        List<DeadlineRecord> allDeadlines = dbHelper.getAllDeadlines();
-        List<DeadlineRecord> filtered = new ArrayList<>();
-
-        for (DeadlineRecord record : allDeadlines) {
-            if (!matchesStatus(record) || !matchesCategory(record) || !matchesSearch(record)) {
-                continue;
-            }
-            filtered.add(record);
+        View root = getView();
+        View progress = root == null ? null : root.findViewById(R.id.progress_deadlines_loading);
+        if (progress != null) {
+            progress.setVisibility(View.VISIBLE);
         }
+        DueviaApplication.runInBackground(() -> {
+            List<DeadlineRecord> allDeadlines = dbHelper.getAllDeadlines();
+            List<DeadlineRecord> filtered = new ArrayList<>();
 
-        listContainer.removeAllViews();
-        if (filtered.isEmpty()) {
-            listContainer.setVisibility(View.GONE);
-            emptyStateView.setVisibility(View.VISIBLE);
-            TextView emptyTitle = emptyStateView.findViewById(R.id.text_empty_title);
-            TextView emptySubtitle = emptyStateView.findViewById(R.id.text_empty_subtitle);
-            if (allDeadlines.isEmpty()) {
-                emptyTitle.setText(R.string.empty_title);
-                emptySubtitle.setText(R.string.empty_subtitle);
-            } else {
-                emptyTitle.setText(R.string.deadlines_empty_filtered_title);
-                emptySubtitle.setText(R.string.deadlines_empty_filtered_subtitle);
+            for (DeadlineRecord record : allDeadlines) {
+                if (!matchesStatus(record) || !matchesCategory(record) || !matchesSearch(record)) {
+                    continue;
+                }
+                filtered.add(record);
             }
-            return;
-        }
 
-        listContainer.setVisibility(View.VISIBLE);
-        emptyStateView.setVisibility(View.GONE);
+            DueviaApplication.runOnMain(() -> {
+                if (!isAdded() || getView() == null) {
+                    return;
+                }
+                if (progress != null) {
+                    progress.setVisibility(View.GONE);
+                }
+                listContainer.removeAllViews();
+                if (filtered.isEmpty()) {
+                    listContainer.setVisibility(View.GONE);
+                    emptyStateView.setVisibility(View.VISIBLE);
+                    TextView emptyTitle = emptyStateView.findViewById(R.id.text_empty_title);
+                    TextView emptySubtitle = emptyStateView.findViewById(R.id.text_empty_subtitle);
+                    if (allDeadlines.isEmpty()) {
+                        emptyTitle.setText(R.string.empty_title);
+                        emptySubtitle.setText(R.string.empty_subtitle);
+                    } else {
+                        emptyTitle.setText(R.string.deadlines_empty_filtered_title);
+                        emptySubtitle.setText(R.string.deadlines_empty_filtered_subtitle);
+                    }
+                    return;
+                }
 
-        DeadlineCardBinder.renderGroupedSections(
-                requireContext(),
-                listContainer,
-                filtered,
-                this::showRecordActions
-        );
+                listContainer.setVisibility(View.VISIBLE);
+                emptyStateView.setVisibility(View.GONE);
+
+                DeadlineCardBinder.renderGroupedSections(
+                        requireContext(),
+                        listContainer,
+                        filtered,
+                        this::showRecordActions
+                );
+            });
+        });
     }
 
     private boolean matchesStatus(@NonNull DeadlineRecord record) {

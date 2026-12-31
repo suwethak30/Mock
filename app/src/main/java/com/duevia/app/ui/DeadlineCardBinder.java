@@ -11,6 +11,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.ViewCompat;
 
 import com.duevia.app.R;
 import com.duevia.app.model.DeadlineRecord;
@@ -98,6 +99,7 @@ final class DeadlineCardBinder {
         header.setText(headerTitle);
         header.setTextAppearance(R.style.TextAppearance_Duevia_SectionTitle);
         header.setTextColor(ContextCompat.getColor(context, R.color.duevia_on_surface));
+        ViewCompat.setAccessibilityHeading(header, true);
 
         LinearLayout.LayoutParams headerParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,

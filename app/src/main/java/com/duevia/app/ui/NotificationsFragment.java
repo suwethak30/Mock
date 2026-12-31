@@ -13,6 +13,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
+import com.duevia.app.DueviaApplication;
 import com.duevia.app.MainActivity;
 import com.duevia.app.R;
 import com.duevia.app.data.DeadlineDatabaseHelper;
@@ -70,14 +71,32 @@ public class NotificationsFragment extends Fragment {
     }
 
     private void renderReminders(@NonNull View root) {
-        List<DeadlineRecord> allRecords = dbHelper.getAllDeadlines();
-        List<DeadlineRecord> visible = new ArrayList<>();
-        for (DeadlineRecord record : allRecords) {
-            if (!showOnlyActive || !DeadlineRecord.STATUS_PAID.equals(record.getStatus())) {
-                visible.add(record);
-            }
+        View progress = root.findViewById(R.id.progress_notifications_loading);
+        if (progress != null) {
+            progress.setVisibility(View.VISIBLE);
         }
+        DueviaApplication.runInBackground(() -> {
+            List<DeadlineRecord> allRecords = dbHelper.getAllDeadlines();
+            List<DeadlineRecord> visible = new ArrayList<>();
+            for (DeadlineRecord record : allRecords) {
+                if (!showOnlyActive || !DeadlineRecord.STATUS_PAID.equals(record.getStatus())) {
+                    visible.add(record);
+                }
+            }
 
+            DueviaApplication.runOnMain(() -> {
+                if (!isAdded() || getView() == null) {
+                    return;
+                }
+                if (progress != null) {
+                    progress.setVisibility(View.GONE);
+                }
+                bindNotificationCards(root, visible);
+            });
+        });
+    }
+
+    private void bindNotificationCards(@NonNull View root, @NonNull List<DeadlineRecord> visible) {
         container.removeAllViews();
         if (visible.isEmpty()) {
             container.setVisibility(View.GONE);

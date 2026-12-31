@@ -56,6 +56,7 @@
     <string name="section_alerts">Recent Alerts</string>
     <string name="section_preferences">Preferences</string>
     <string name="action_see_all">See all</string>
+    <string name="loading_deadlines">Loading deadlines</string>
     <string name="action_add_first">Add Due</string>
     <string name="add_due_description">Add due item</string>
     <string name="notifications_description">Notifications</string>

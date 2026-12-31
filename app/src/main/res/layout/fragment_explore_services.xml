@@ -92,6 +92,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/duevia_space_lg"
+            android:accessibilityHeading="true"
             android:text="@string/section_gov_services"
             android:textAppearance="@style/TextAppearance.Duevia.SectionTitle"
             android:textColor="?attr/colorOnSurface" />
@@ -116,6 +117,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/duevia_space_xl"
+            android:accessibilityHeading="true"
             android:text="@string/section_useful_references"
             android:textAppearance="@style/TextAppearance.Duevia.SectionTitle"
             android:textColor="?attr/colorOnSurface" />

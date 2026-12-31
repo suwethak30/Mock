@@ -185,6 +185,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/duevia_space_xl"
+            android:accessibilityHeading="true"
             android:text="@string/section_preferences"
             android:textAppearance="@style/TextAppearance.Duevia.SectionTitle"
             android:textColor="?attr/colorOnSurface" />
@@ -292,6 +293,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/duevia_space_xl"
+            android:accessibilityHeading="true"
             android:text="@string/section_helpful_options"
             android:textAppearance="@style/TextAppearance.Duevia.SectionTitle"
             android:textColor="?attr/colorOnSurface" />
@@ -445,6 +447,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/duevia_space_xl"
+            android:accessibilityHeading="true"
             android:text="@string/section_app_info"
             android:textAppearance="@style/TextAppearance.Duevia.SectionTitle"
             android:textColor="?attr/colorOnSurface" />
