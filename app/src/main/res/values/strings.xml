@@ -66,26 +66,37 @@
     <string name="category_subscriptions_desc">Streaming, software, and memberships</string>
     <string name="category_renewals">Renewals &amp; Documents</string>
     <string name="category_renewals_desc">Insurance, licenses, and warranties</string>
+    <string name="section_popular_services">Popular Templates</string>
+    <string name="msg_service_selected">Opened %1$s</string>
 
     <!-- My Deadlines Filters -->
     <string name="filter_all">All</string>
     <string name="filter_upcoming">Upcoming</string>
     <string name="filter_overdue">Overdue</string>
     <string name="filter_paid">Paid</string>
+    <string name="deadlines_empty_filtered_title">No matching deadlines</string>
+    <string name="deadlines_empty_filtered_subtitle">Try another filter or add a new due item.</string>
 
     <!-- Notifications -->
     <string name="notifications_empty_title">You are all caught up</string>
     <string name="notifications_empty_subtitle">Upcoming due reminders and payment alerts will appear here.</string>
+    <string name="notif_status_new">New</string>
+    <string name="notif_status_info">Reminder</string>
+    <string name="notif_status_done">Done</string>
 
     <!-- Profile -->
     <string name="profile_name_placeholder">Duevia Member</string>
-    <string name="profile_email_placeholder">Local account</string>
+    <string name="profile_email_placeholder">Local account • Offline ready</string>
+    <string name="profile_stat_active">Active</string>
+    <string name="profile_stat_completed">Completed</string>
+    <string name="profile_stat_alerts">Alerts</string>
     <string name="pref_reminders">Reminder Settings</string>
     <string name="pref_reminders_desc">Configure alert lead times and quiet hours</string>
     <string name="pref_appearance">Appearance</string>
     <string name="pref_appearance_desc">Follows system light and dark theme</string>
     <string name="pref_about">About Duevia</string>
     <string name="pref_about_desc">Version 1.0</string>
+    <string name="msg_pref_selected">%1$s settings coming soon</string>
 
     <!-- Empty State -->
     <string name="empty_title">No dues scheduled yet</string>

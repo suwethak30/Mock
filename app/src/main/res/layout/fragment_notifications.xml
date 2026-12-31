@@ -17,44 +17,12 @@
             android:textAppearance="@style/TextAppearance.Duevia.SectionTitle"
             android:textColor="?attr/colorOnSurface" />
 
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.Duevia.Card.Outlined"
+        <LinearLayout
+            android:id="@+id/container_notifications"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/duevia_space_md">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:padding="@dimen/duevia_space_xxl">
-
-                <ImageView
-                    android:layout_width="@dimen/duevia_icon_lg"
-                    android:layout_height="@dimen/duevia_icon_lg"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_duevia_check" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/duevia_space_lg"
-                    android:text="@string/notifications_empty_title"
-                    android:textAppearance="@style/TextAppearance.Duevia.SectionTitle"
-                    android:textColor="?attr/colorOnSurface" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/duevia_space_xs"
-                    android:gravity="center"
-                    android:text="@string/notifications_empty_subtitle"
-                    android:textAppearance="@style/TextAppearance.Duevia.Body"
-                    android:textColor="?attr/colorOnSurfaceVariant" />
-
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            android:layout_marginTop="@dimen/duevia_space_md"
+            android:orientation="vertical" />
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>
