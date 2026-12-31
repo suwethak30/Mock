@@ -16,6 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.duevia.app.data.DeadlineDatabaseHelper;
 import com.duevia.app.model.DeadlineRecord;
+import com.duevia.app.reminder.DeadlineReminderScheduler;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.ChipGroup;
@@ -205,6 +206,7 @@ public class AddDeadlineActivity extends AppCompatActivity {
         } else {
             dbHelper.insertDeadline(record);
         }
+        DeadlineReminderScheduler.scheduleReminder(this, record);
 
         Intent result = new Intent();
         result.putExtra(EXTRA_TITLE, title);

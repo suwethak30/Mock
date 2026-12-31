@@ -1,6 +1,9 @@
 package com.duevia.app;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
@@ -10,10 +13,15 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
+
+import com.duevia.app.data.DeadlineDatabaseHelper;
+import com.duevia.app.reminder.DeadlineReminderReceiver;
+import com.duevia.app.reminder.DeadlineReminderScheduler;
 
 import com.duevia.app.ui.ExploreServicesFragment;
 import com.duevia.app.ui.HomeFragment;
@@ -32,12 +40,23 @@ public class MainActivity extends AppCompatActivity {
     private BottomNavigationView bottomNavigation;
     private ImageButton btnToolbarNotifications;
     private ActivityResultLauncher<Intent> addDeadlineLauncher;
+    private ActivityResultLauncher<String> notificationPermissionLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+        DeadlineReminderReceiver.ensureNotificationChannel(this);
+        notificationPermissionLauncher = registerForActivityResult(
+                new ActivityResultContracts.RequestPermission(),
+                granted -> {
+                    // Notifications are shown when permission is granted.
+                }
+        );
+        requestNotificationPermissionIfNeeded();
+        DeadlineReminderScheduler.scheduleAllActive(this, new DeadlineDatabaseHelper(this).getAllDeadlines());
 
         addDeadlineLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
@@ -120,6 +139,14 @@ public class MainActivity extends AppCompatActivity {
 
     public void openEditDeadline(long deadlineId) {
         addDeadlineLauncher.launch(AddDeadlineActivity.createEditIntent(this, deadlineId));
+    }
+
+    private void requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
     }
 
     private void navigateTo(

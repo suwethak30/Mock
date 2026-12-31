@@ -17,6 +17,7 @@ import com.duevia.app.MainActivity;
 import com.duevia.app.R;
 import com.duevia.app.data.DeadlineDatabaseHelper;
 import com.duevia.app.model.DeadlineRecord;
+import com.duevia.app.reminder.DeadlineReminderScheduler;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
@@ -218,6 +219,7 @@ public class MyDeadlinesFragment extends Fragment {
                     } else if (which == 1) {
                         record.setStatus(isPaid ? DeadlineRecord.STATUS_UPCOMING : DeadlineRecord.STATUS_PAID);
                         dbHelper.updateDeadline(record);
+                        DeadlineReminderScheduler.scheduleReminder(requireContext(), record);
                         renderFilteredList();
                         if (getView() != null) {
                             Snackbar.make(getView(), getString(R.string.msg_deadline_updated, record.getTitle()), Snackbar.LENGTH_SHORT).show();
@@ -236,6 +238,7 @@ public class MyDeadlinesFragment extends Fragment {
                 .setNegativeButton(R.string.action_close, null)
                 .setPositiveButton(R.string.action_delete, (dialog, which) -> {
                     dbHelper.deleteDeadline(record.getId());
+                    DeadlineReminderScheduler.cancelReminder(requireContext(), record.getId());
                     renderFilteredList();
                     if (getView() != null) {
                         Snackbar.make(getView(), getString(R.string.msg_deadline_deleted, record.getTitle()), Snackbar.LENGTH_SHORT).show();
