@@ -97,5 +97,6 @@ public class DeadlineCalculationTest {
         assertEquals("Income Tax", service.getTitle());
         assertEquals(GovService.Category.TAX_FINANCE, service.getCategory());
         assertEquals("https://www.incometax.gov.in", service.getPortalUrl());
+        assertEquals(4, GovService.Category.values().length);
     }
 }

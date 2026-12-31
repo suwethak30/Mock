@@ -20,6 +20,7 @@
             app:boxCornerRadiusBottomStart="@dimen/duevia_radius_md"
             app:boxCornerRadiusTopEnd="@dimen/duevia_radius_md"
             app:boxCornerRadiusTopStart="@dimen/duevia_radius_md"
+            app:endIconMode="clear_text"
             app:hintEnabled="false"
             app:startIconDrawable="@drawable/ic_search">
 

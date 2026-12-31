@@ -178,6 +178,8 @@ public class ProfileFragment extends Fragment {
         boolean enabled = prefs.getBoolean(DueviaApplication.KEY_REMINDERS_ENABLED, true);
         reminderSwitch.setChecked(enabled);
 
+        view.findViewById(R.id.row_pref_reminders).setOnClickListener(v -> reminderSwitch.toggle());
+
         reminderSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
             prefs.edit().putBoolean(DueviaApplication.KEY_REMINDERS_ENABLED, isChecked).apply();
             List<DeadlineRecord> records = dbHelper.getAllDeadlines();
