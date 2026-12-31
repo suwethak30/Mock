@@ -5,6 +5,7 @@ import android.view.View;
 import android.widget.ImageButton;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -19,6 +20,7 @@ import com.duevia.app.ui.ProfileFragment;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.snackbar.Snackbar;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -65,8 +67,27 @@ public class MainActivity extends AppCompatActivity {
             return false;
         });
 
+        bottomNavigation.setOnItemReselectedListener(item -> {
+            // Keep the current tab state instead of recreating the fragment.
+        });
+
         btnToolbarNotifications.setOnClickListener(v ->
                 bottomNavigation.setSelectedItemId(R.id.nav_notifications));
+
+        fabAddDue.setOnClickListener(v ->
+                Snackbar.make(findViewById(R.id.fragment_container), R.string.msg_add_due_coming_soon, Snackbar.LENGTH_SHORT).show());
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (bottomNavigation.getSelectedItemId() != R.id.nav_home) {
+                    bottomNavigation.setSelectedItemId(R.id.nav_home);
+                } else {
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                }
+            }
+        });
 
         if (savedInstanceState == null) {
             bottomNavigation.setSelectedItemId(R.id.nav_home);
