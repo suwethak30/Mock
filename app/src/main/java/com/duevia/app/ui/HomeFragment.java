@@ -1,16 +1,13 @@
 package com.duevia.app.ui;
 
-import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.duevia.app.MainActivity;
@@ -53,7 +50,7 @@ public class HomeFragment extends Fragment {
     private void refreshDashboard(@NonNull View view) {
         List<DeadlineRecord> records = dbHelper.getAllDeadlines();
         bindStatistics(view, records);
-        bindUpcomingDeadlines(view, records);
+        bindAllSavedDeadlines(view, records);
     }
 
     private void bindWelcomeHeader(@NonNull View view) {
@@ -146,29 +143,31 @@ public class HomeFragment extends Fragment {
         });
     }
 
-    private void bindUpcomingDeadlines(@NonNull View root, @NonNull List<DeadlineRecord> records) {
+    private void bindAllSavedDeadlines(@NonNull View root, @NonNull List<DeadlineRecord> records) {
         LinearLayout container = root.findViewById(R.id.container_upcoming_deadlines);
+        View emptyState = root.findViewById(R.id.empty_home_deadlines);
         container.removeAllViews();
+
+        if (records.isEmpty()) {
+            container.setVisibility(View.GONE);
+            emptyState.setVisibility(View.VISIBLE);
+            emptyState.findViewById(R.id.btn_empty_action).setOnClickListener(v -> {
+                if (getActivity() instanceof MainActivity) {
+                    ((MainActivity) getActivity()).openAddDeadline();
+                }
+            });
+            return;
+        }
+
+        container.setVisibility(View.VISIBLE);
+        emptyState.setVisibility(View.GONE);
 
         LayoutInflater inflater = LayoutInflater.from(requireContext());
         int spacing = getResources().getDimensionPixelSize(R.dimen.duevia_space_sm);
-        int limit = Math.min(records.size(), 4);
 
-        for (int i = 0; i < limit; i++) {
-            DeadlineRecord record = records.get(i);
+        for (DeadlineRecord record : records) {
             View card = inflater.inflate(R.layout.view_due_item_card, container, false);
-
-            ImageView iconView = card.findViewById(R.id.image_due_icon);
-            TextView titleView = card.findViewById(R.id.text_due_title);
-            TextView subtitleView = card.findViewById(R.id.text_due_subtitle);
-            TextView amountView = card.findViewById(R.id.text_due_amount);
-            TextView statusView = card.findViewById(R.id.text_due_status);
-
-            iconView.setImageResource(resolveIcon(record.getStatus()));
-            titleView.setText(record.getTitle());
-            subtitleView.setText(record.getCategory() + " • " + record.getDueDate());
-            amountView.setText(record.getPriority());
-            applyStatusStyle(statusView, record.getStatus());
+            DeadlineCardBinder.bind(requireContext(), card, record);
 
             card.setOnClickListener(v -> {
                 if (getActivity() instanceof MainActivity) {
@@ -183,44 +182,5 @@ public class HomeFragment extends Fragment {
             params.bottomMargin = spacing;
             container.addView(card, params);
         }
-    }
-
-    private int resolveIcon(String status) {
-        if (DeadlineRecord.STATUS_PAID.equals(status)) {
-            return R.drawable.ic_check_circle;
-        } else if (DeadlineRecord.STATUS_OVERDUE.equals(status)) {
-            return R.drawable.ic_warning;
-        }
-        return R.drawable.ic_calendar_due;
-    }
-
-    private void applyStatusStyle(@NonNull TextView statusView, String status) {
-        int textRes;
-        int textColorRes;
-        int bgColorRes;
-
-        if (DeadlineRecord.STATUS_DUE_SOON.equals(status)) {
-            textRes = R.string.status_due_soon;
-            textColorRes = R.color.duevia_status_due_soon;
-            bgColorRes = R.color.duevia_status_due_soon_container;
-        } else if (DeadlineRecord.STATUS_OVERDUE.equals(status)) {
-            textRes = R.string.status_overdue;
-            textColorRes = R.color.duevia_status_overdue;
-            bgColorRes = R.color.duevia_status_overdue_container;
-        } else if (DeadlineRecord.STATUS_PAID.equals(status)) {
-            textRes = R.string.status_paid;
-            textColorRes = R.color.duevia_status_paid;
-            bgColorRes = R.color.duevia_status_paid_container;
-        } else {
-            textRes = R.string.status_upcoming;
-            textColorRes = R.color.duevia_status_upcoming;
-            bgColorRes = R.color.duevia_status_upcoming_container;
-        }
-
-        statusView.setText(textRes);
-        statusView.setTextColor(ContextCompat.getColor(requireContext(), textColorRes));
-        statusView.setBackgroundTintList(
-                ColorStateList.valueOf(ContextCompat.getColor(requireContext(), bgColorRes))
-        );
     }
 }
