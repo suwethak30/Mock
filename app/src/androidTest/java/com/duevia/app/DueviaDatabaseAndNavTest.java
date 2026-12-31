@@ -1,6 +1,7 @@
 package com.duevia.app;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -60,6 +61,12 @@ public class DueviaDatabaseAndNavTest {
 
         DeadlineReminderScheduler.scheduleReminder(context, fetched);
         DeadlineReminderScheduler.cancelReminder(context, id);
+
+        SharedPreferences prefs = context.getSharedPreferences(DueviaApplication.PREFS_NAME, Context.MODE_PRIVATE);
+        prefs.edit().putBoolean(DueviaApplication.KEY_REMINDERS_ENABLED, false).commit();
+        assertEquals(false, DeadlineReminderScheduler.areRemindersEnabled(context));
+        prefs.edit().putBoolean(DueviaApplication.KEY_REMINDERS_ENABLED, true).commit();
+        assertTrue(DeadlineReminderScheduler.areRemindersEnabled(context));
 
         assertEquals(1, db.deleteDeadline(id));
         assertNull(db.getDeadlineById(id));

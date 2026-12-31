@@ -79,6 +79,15 @@ public class DeadlineCalculationTest {
     }
 
     @Test
+    public void computeTriggerTimeMillis_ordersConsecutiveDatesChronologically() {
+        long earlier = DeadlineReminderScheduler.computeTriggerTimeMillis("Jan 5, 2027");
+        long later = DeadlineReminderScheduler.computeTriggerTimeMillis("Jan 6, 2027");
+        assertTrue(earlier > 0);
+        assertTrue(later > earlier);
+        assertEquals(24L * 60L * 60L * 1000L, later - earlier);
+    }
+
+    @Test
     public void deadlineRecordAndGovServiceModels_retainFields() {
         DeadlineRecord record = new DeadlineRecord(
                 10L, "Passport Renewal", "Identity", "Renew before travel",
