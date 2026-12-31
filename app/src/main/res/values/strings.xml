@@ -121,7 +121,15 @@
     <string name="action_view_deadline">View Deadline</string>
     <string name="action_dismiss">Dismiss</string>
     <string name="error_title_required">Please enter a deadline title</string>
+    <string name="error_title_too_short">Title must be at least 2 characters</string>
+    <string name="error_category_required">Please select a category</string>
     <string name="error_date_required">Please choose a deadline date</string>
+    <string name="error_save_deadline_failed">Unable to save deadline. Please try again.</string>
+    <string name="error_deadline_not_found">Deadline record not found</string>
+    <string name="error_database_action">Could not update record. Please try again.</string>
+    <string name="error_profile_name_required">Display name cannot be empty</string>
+    <string name="error_no_deadlines_to_share">Add at least one deadline before sharing</string>
+    <string name="error_no_share_app">No app available to share summary</string>
     <string name="msg_deadline_saved">Saved deadline: %1$s (%2$s)</string>
     <string name="category_utilities">Utilities &amp; Bills</string>
     <string name="category_utilities_desc">Electricity, water, gas, and broadband</string>

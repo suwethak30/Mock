@@ -1,5 +1,6 @@
 package com.duevia.app.ui;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -107,17 +108,23 @@ public class ProfileFragment extends Fragment {
         container.addView(nameLayout);
         container.addView(emailLayout, emailParams);
 
-        new MaterialAlertDialogBuilder(requireContext())
+        androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.dialog_edit_profile_title)
                 .setView(container)
                 .setNegativeButton(R.string.action_close, null)
-                .setPositiveButton(R.string.action_edit_profile, (dialog, which) -> {
+                .setPositiveButton(R.string.action_edit_profile, null)
+                .create();
+
+        dialog.setOnShowListener(d -> dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(v -> {
                     String newName = nameInput.getText() == null ? "" : nameInput.getText().toString().trim();
                     String newEmail = emailInput.getText() == null ? "" : emailInput.getText().toString().trim();
 
                     if (TextUtils.isEmpty(newName)) {
-                        newName = getString(R.string.profile_name_placeholder);
+                        nameLayout.setError(getString(R.string.error_profile_name_required));
+                        return;
                     }
+                    nameLayout.setError(null);
                     if (TextUtils.isEmpty(newEmail)) {
                         newEmail = getString(R.string.profile_email_placeholder);
                     }
@@ -130,8 +137,10 @@ public class ProfileFragment extends Fragment {
                     nameView.setText(newName);
                     emailView.setText(newEmail);
                     Snackbar.make(root, R.string.msg_profile_saved, Snackbar.LENGTH_SHORT).show();
-                })
-                .show();
+                    dialog.dismiss();
+                }));
+
+        dialog.show();
     }
 
     private void bindStats(@NonNull View view) {
@@ -243,6 +252,12 @@ public class ProfileFragment extends Fragment {
 
     private void shareDeadlinesSummary() {
         List<DeadlineRecord> records = dbHelper.getAllDeadlines();
+        if (records.isEmpty()) {
+            if (getView() != null) {
+                Snackbar.make(getView(), R.string.error_no_deadlines_to_share, Snackbar.LENGTH_SHORT).show();
+            }
+            return;
+        }
         StringBuilder builder = new StringBuilder();
         builder.append(getString(R.string.share_summary_header)).append("\n\n");
         for (DeadlineRecord record : records) {
@@ -261,7 +276,13 @@ public class ProfileFragment extends Fragment {
         shareIntent.setType("text/plain");
         shareIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.share_summary_header));
         shareIntent.putExtra(Intent.EXTRA_TEXT, builder.toString().trim());
-        startActivity(Intent.createChooser(shareIntent, getString(R.string.help_share_summary)));
+        try {
+            startActivity(Intent.createChooser(shareIntent, getString(R.string.help_share_summary)));
+        } catch (ActivityNotFoundException e) {
+            if (getView() != null) {
+                Snackbar.make(getView(), R.string.error_no_share_app, Snackbar.LENGTH_SHORT).show();
+            }
+        }
     }
 
     private void bindAppInfo(@NonNull View view) {

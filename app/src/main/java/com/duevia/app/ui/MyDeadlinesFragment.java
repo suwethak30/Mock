@@ -113,6 +113,15 @@ public class MyDeadlinesFragment extends Fragment {
         if (filtered.isEmpty()) {
             listContainer.setVisibility(View.GONE);
             emptyStateView.setVisibility(View.VISIBLE);
+            TextView emptyTitle = emptyStateView.findViewById(R.id.text_empty_title);
+            TextView emptySubtitle = emptyStateView.findViewById(R.id.text_empty_subtitle);
+            if (allDeadlines.isEmpty()) {
+                emptyTitle.setText(R.string.empty_title);
+                emptySubtitle.setText(R.string.empty_subtitle);
+            } else {
+                emptyTitle.setText(R.string.deadlines_empty_filtered_title);
+                emptySubtitle.setText(R.string.deadlines_empty_filtered_subtitle);
+            }
             return;
         }
 
@@ -212,7 +221,13 @@ public class MyDeadlinesFragment extends Fragment {
                                 ? DeadlineDatabaseHelper.resolveAutomaticStatus(record.getDueDate(), DeadlineRecord.STATUS_UPCOMING)
                                 : DeadlineRecord.STATUS_PAID;
                         record.setStatus(nextStatus);
-                        dbHelper.updateDeadline(record);
+                        int updated = dbHelper.updateDeadline(record);
+                        if (updated <= 0) {
+                            if (getView() != null) {
+                                Snackbar.make(getView(), R.string.error_database_action, Snackbar.LENGTH_SHORT).show();
+                            }
+                            return;
+                        }
                         DeadlineReminderScheduler.scheduleReminder(requireContext(), record);
                         renderFilteredList();
                         if (getView() != null) {
@@ -231,7 +246,13 @@ public class MyDeadlinesFragment extends Fragment {
                 .setMessage(getString(R.string.confirm_delete_message, record.getTitle()))
                 .setNegativeButton(R.string.action_close, null)
                 .setPositiveButton(R.string.action_delete, (dialog, which) -> {
-                    dbHelper.deleteDeadline(record.getId());
+                    int deleted = dbHelper.deleteDeadline(record.getId());
+                    if (deleted <= 0) {
+                        if (getView() != null) {
+                            Snackbar.make(getView(), R.string.error_database_action, Snackbar.LENGTH_SHORT).show();
+                        }
+                        return;
+                    }
                     DeadlineReminderScheduler.cancelReminder(requireContext(), record.getId());
                     renderFilteredList();
                     if (getView() != null) {

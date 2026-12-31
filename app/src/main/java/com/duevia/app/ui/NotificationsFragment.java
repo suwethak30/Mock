@@ -173,12 +173,18 @@ public class NotificationsFragment extends Fragment {
                     DeadlineRecord.STATUS_UPCOMING
             );
             record.setStatus(restoredStatus);
-            dbHelper.updateDeadline(record);
+            if (dbHelper.updateDeadline(record) <= 0) {
+                Snackbar.make(root, R.string.error_database_action, Snackbar.LENGTH_SHORT).show();
+                return;
+            }
             DeadlineReminderScheduler.scheduleReminder(requireContext(), record);
             Snackbar.make(root, getString(R.string.msg_reopened_deadline, record.getTitle()), Snackbar.LENGTH_SHORT).show();
         } else {
             record.setStatus(DeadlineRecord.STATUS_PAID);
-            dbHelper.updateDeadline(record);
+            if (dbHelper.updateDeadline(record) <= 0) {
+                Snackbar.make(root, R.string.error_database_action, Snackbar.LENGTH_SHORT).show();
+                return;
+            }
             DeadlineReminderScheduler.cancelReminder(requireContext(), record.getId());
             Snackbar.make(root, getString(R.string.msg_marked_completed, record.getTitle()), Snackbar.LENGTH_SHORT).show();
         }

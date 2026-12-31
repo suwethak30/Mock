@@ -3,9 +3,12 @@ package com.duevia.app;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -21,6 +24,7 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.datepicker.MaterialDatePicker;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -41,6 +45,7 @@ public class AddDeadlineActivity extends AppCompatActivity {
     private String editingStatus = DeadlineRecord.STATUS_UPCOMING;
 
     private TextInputLayout titleLayout;
+    private TextInputLayout categoryLayout;
     private TextInputLayout dateLayout;
     private TextInputEditText titleInput;
     private AutoCompleteTextView categoryDropdown;
@@ -75,6 +80,7 @@ public class AddDeadlineActivity extends AppCompatActivity {
         toolbar.setNavigationOnClickListener(v -> finish());
 
         titleLayout = findViewById(R.id.layout_deadline_title);
+        categoryLayout = findViewById(R.id.layout_deadline_category);
         dateLayout = findViewById(R.id.layout_deadline_date);
         titleInput = findViewById(R.id.edit_deadline_title);
         categoryDropdown = findViewById(R.id.dropdown_deadline_category);
@@ -83,6 +89,21 @@ public class AddDeadlineActivity extends AppCompatActivity {
         priorityChipGroup = findViewById(R.id.chip_group_priority);
         notesInput = findViewById(R.id.edit_deadline_notes);
         MaterialButton saveButton = findViewById(R.id.btn_save_deadline);
+
+        titleInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                titleLayout.setError(null);
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
 
         setupCategoryDropdown();
         setupDatePicker();
@@ -96,7 +117,9 @@ public class AddDeadlineActivity extends AppCompatActivity {
                 saveButton.setText(R.string.action_update_deadline);
                 populateFields(existing);
             } else {
-                editingId = -1;
+                Toast.makeText(this, R.string.error_deadline_not_found, Toast.LENGTH_SHORT).show();
+                finish();
+                return;
             }
         }
 
@@ -174,8 +197,18 @@ public class AddDeadlineActivity extends AppCompatActivity {
         if (TextUtils.isEmpty(title)) {
             titleLayout.setError(getString(R.string.error_title_required));
             valid = false;
+        } else if (title.length() < 2) {
+            titleLayout.setError(getString(R.string.error_title_too_short));
+            valid = false;
         } else {
             titleLayout.setError(null);
+        }
+
+        if (TextUtils.isEmpty(category)) {
+            categoryLayout.setError(getString(R.string.error_category_required));
+            valid = false;
+        } else {
+            categoryLayout.setError(null);
         }
 
         if (TextUtils.isEmpty(date)) {
@@ -205,10 +238,15 @@ public class AddDeadlineActivity extends AppCompatActivity {
                 resolvedStatus
         );
 
+        boolean saved;
         if (isEdit) {
-            dbHelper.updateDeadline(record);
+            saved = dbHelper.updateDeadline(record) > 0;
         } else {
-            dbHelper.insertDeadline(record);
+            saved = dbHelper.insertDeadline(record) > 0;
+        }
+        if (!saved) {
+            Snackbar.make(findViewById(R.id.main), R.string.error_save_deadline_failed, Snackbar.LENGTH_SHORT).show();
+            return;
         }
         DeadlineReminderScheduler.scheduleReminder(this, record);
 
