@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/card_gov_service"
+    style="@style/Widget.Duevia.Card.Outlined"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/duevia_card_padding">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="@dimen/duevia_icon_container"
+                android:layout_height="@dimen/duevia_icon_container"
+                android:background="@drawable/bg_icon_container">
+
+                <ImageView
+                    android:id="@+id/image_service_icon"
+                    android:layout_width="@dimen/duevia_icon_md"
+                    android:layout_height="@dimen/duevia_icon_md"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_wallet" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/duevia_space_md"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/text_service_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Duevia.CardTitle"
+                    android:textColor="?attr/colorOnSurface"
+                    tools:text="Income Tax Filing" />
+
+                <TextView
+                    android:id="@+id/text_service_cycle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/duevia_space_xxs"
+                    android:textAppearance="@style/TextAppearance.Duevia.Caption"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    tools:text="Annual • Due July 31" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/text_service_category"
+                style="@style/Widget.Duevia.StatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="?attr/colorOnPrimaryContainer"
+                tools:text="Tax &amp; Finance" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/text_service_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/duevia_space_sm"
+            android:textAppearance="@style/TextAppearance.Duevia.Body"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            tools:text="Submit annual income tax returns, review deductions, and download acknowledgements." />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/duevia_space_sm"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/text_service_reference"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.Duevia.Caption"
+                android:textColor="?attr/colorPrimary"
+                tools:text="Ref: Income Tax Department" />
+
+            <ImageView
+                android:layout_width="@dimen/duevia_icon_sm"
+                android:layout_height="@dimen/duevia_icon_sm"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_chevron_right" />
+        </LinearLayout>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

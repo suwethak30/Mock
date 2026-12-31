@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:clipToPadding="false"
@@ -10,232 +11,143 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.Duevia.Card.Outlined"
+        <!-- Search Input -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            app:boxCornerRadiusBottomEnd="@dimen/duevia_radius_md"
+            app:boxCornerRadiusBottomStart="@dimen/duevia_radius_md"
+            app:boxCornerRadiusTopEnd="@dimen/duevia_radius_md"
+            app:boxCornerRadiusTopStart="@dimen/duevia_radius_md"
+            app:hintEnabled="false"
+            app:startIconDrawable="@drawable/ic_search">
 
-            <LinearLayout
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_search_services"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingHorizontal="@dimen/duevia_space_lg"
-                android:paddingVertical="@dimen/duevia_space_md">
+                android:hint="@string/search_services_hint"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.Duevia.Body" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-                <ImageView
-                    android:layout_width="@dimen/duevia_icon_md"
-                    android:layout_height="@dimen/duevia_icon_md"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_search" />
+        <!-- Category Filter Chips -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/duevia_space_md"
+            android:scrollbars="none">
 
-                <TextView
-                    android:layout_width="0dp"
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chip_group_gov_categories"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_gov_all"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/duevia_space_md"
-                    android:layout_weight="1"
-                    android:text="@string/search_services_hint"
-                    android:textAppearance="@style/TextAppearance.Duevia.Body"
-                    android:textColor="?attr/colorOnSurfaceVariant" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    android:checked="true"
+                    android:text="@string/filter_all" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_gov_tax"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_gov_tax" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_gov_identity"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_gov_identity" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_gov_transport"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_gov_transport" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_gov_utilities"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_gov_utilities" />
+
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/duevia_space_xl"
-            android:text="@string/section_service_categories"
-            android:textAppearance="@style/TextAppearance.Duevia.SectionTitle"
-            android:textColor="?attr/colorOnSurface" />
-
-        <!-- Utilities Card -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.Duevia.Card.Outlined"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/duevia_space_md">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="@dimen/duevia_card_padding">
-
-                <FrameLayout
-                    android:layout_width="@dimen/duevia_icon_container"
-                    android:layout_height="@dimen/duevia_icon_container"
-                    android:background="@drawable/bg_icon_container">
-
-                    <ImageView
-                        android:layout_width="@dimen/duevia_icon_md"
-                        android:layout_height="@dimen/duevia_icon_md"
-                        android:layout_gravity="center"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_wallet" />
-                </FrameLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/duevia_space_md"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/category_utilities"
-                        android:textAppearance="@style/TextAppearance.Duevia.CardTitle"
-                        android:textColor="?attr/colorOnSurface" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/duevia_space_xxs"
-                        android:text="@string/category_utilities_desc"
-                        android:textAppearance="@style/TextAppearance.Duevia.Caption"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
-                </LinearLayout>
-
-                <ImageView
-                    android:layout_width="@dimen/duevia_icon_sm"
-                    android:layout_height="@dimen/duevia_icon_sm"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_chevron_right" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Subscriptions Card -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.Duevia.Card.Outlined"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/duevia_space_sm">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="@dimen/duevia_card_padding">
-
-                <FrameLayout
-                    android:layout_width="@dimen/duevia_icon_container"
-                    android:layout_height="@dimen/duevia_icon_container"
-                    android:background="@drawable/bg_icon_container">
-
-                    <ImageView
-                        android:layout_width="@dimen/duevia_icon_md"
-                        android:layout_height="@dimen/duevia_icon_md"
-                        android:layout_gravity="center"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_calendar_due" />
-                </FrameLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/duevia_space_md"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/category_subscriptions"
-                        android:textAppearance="@style/TextAppearance.Duevia.CardTitle"
-                        android:textColor="?attr/colorOnSurface" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/duevia_space_xxs"
-                        android:text="@string/category_subscriptions_desc"
-                        android:textAppearance="@style/TextAppearance.Duevia.Caption"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
-                </LinearLayout>
-
-                <ImageView
-                    android:layout_width="@dimen/duevia_icon_sm"
-                    android:layout_height="@dimen/duevia_icon_sm"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_chevron_right" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Renewals Card -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.Duevia.Card.Outlined"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/duevia_space_sm">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="@dimen/duevia_card_padding">
-
-                <FrameLayout
-                    android:layout_width="@dimen/duevia_icon_container"
-                    android:layout_height="@dimen/duevia_icon_container"
-                    android:background="@drawable/bg_icon_container">
-
-                    <ImageView
-                        android:layout_width="@dimen/duevia_icon_md"
-                        android:layout_height="@dimen/duevia_icon_md"
-                        android:layout_gravity="center"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_check_circle" />
-                </FrameLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/duevia_space_md"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/category_renewals"
-                        android:textAppearance="@style/TextAppearance.Duevia.CardTitle"
-                        android:textColor="?attr/colorOnSurface" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/duevia_space_xxs"
-                        android:text="@string/category_renewals_desc"
-                        android:textAppearance="@style/TextAppearance.Duevia.Caption"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
-                </LinearLayout>
-
-                <ImageView
-                    android:layout_width="@dimen/duevia_icon_sm"
-                    android:layout_height="@dimen/duevia_icon_sm"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_chevron_right" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/duevia_space_xl"
-            android:text="@string/section_popular_services"
+            android:layout_marginTop="@dimen/duevia_space_lg"
+            android:text="@string/section_gov_services"
             android:textAppearance="@style/TextAppearance.Duevia.SectionTitle"
             android:textColor="?attr/colorOnSurface" />
 
         <LinearLayout
-            android:id="@+id/container_popular_services"
+            android:id="@+id/container_gov_services"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/duevia_space_sm"
             android:orientation="vertical" />
+
+        <include
+            android:id="@+id/empty_explore_services"
+            layout="@layout/view_empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/duevia_space_sm"
+            android:visibility="gone" />
+
+        <!-- Useful References Info Card -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/duevia_space_xl"
+            android:text="@string/section_useful_references"
+            android:textAppearance="@style/TextAppearance.Duevia.SectionTitle"
+            android:textColor="?attr/colorOnSurface" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Duevia.Card.Hero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/duevia_space_sm">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/duevia_card_padding_lg">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ref_tips_title"
+                    android:textAppearance="@style/TextAppearance.Duevia.CardTitle"
+                    android:textColor="?attr/colorOnPrimaryContainer" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/duevia_space_xs"
+                    android:text="@string/ref_tips_body"
+                    android:textAppearance="@style/TextAppearance.Duevia.Body"
+                    android:textColor="?attr/colorOnPrimaryContainer" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

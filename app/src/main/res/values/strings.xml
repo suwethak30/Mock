@@ -59,7 +59,22 @@
     <string name="notifications_description">Notifications</string>
 
     <!-- Explore Services -->
-    <string name="search_services_hint">Search services and bills</string>
+    <string name="search_services_hint">Search government services</string>
+    <string name="section_gov_services">Government Services</string>
+    <string name="filter_gov_tax">Tax &amp; Finance</string>
+    <string name="filter_gov_identity">Identity</string>
+    <string name="filter_gov_transport">Transport</string>
+    <string name="filter_gov_utilities">Utilities</string>
+    <string name="explore_empty_title">No matching services</string>
+    <string name="explore_empty_subtitle">Try a different keyword or select another category.</string>
+    <string name="section_useful_references">Useful References</string>
+    <string name="ref_tips_title">Before you submit</string>
+    <string name="ref_tips_body">Always verify official government domains (such as .gov or .gov.in), keep digital copies of receipts, and start renewals at least 2 weeks before the due date.</string>
+    <string name="ref_portal_label">Official Portal: %1$s</string>
+    <string name="ref_dialog_details">Cycle: %1$s\n\nRequired Documents:\n%2$s\n\nAgency: %3$s\nPortal: %4$s</string>
+    <string name="action_open_portal">Open Portal</string>
+    <string name="action_close">Close</string>
+    <string name="msg_portal_unavailable">No browser found to open this reference link</string>
     <string name="category_utilities">Utilities &amp; Bills</string>
     <string name="category_utilities_desc">Electricity, water, gas, and broadband</string>
     <string name="category_subscriptions">Subscriptions</string>
