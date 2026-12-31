@@ -10,12 +10,32 @@
         <item name="colorSecondaryContainer">@color/duevia_secondary_container</item>
         <item name="colorOnSecondaryContainer">@color/duevia_on_secondary_container</item>
 
+        <item name="colorTertiary">@color/duevia_tertiary</item>
+        <item name="colorOnTertiary">@color/duevia_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/duevia_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/duevia_on_tertiary_container</item>
+
+        <item name="colorError">@color/duevia_error</item>
+        <item name="colorOnError">@color/duevia_on_error</item>
+        <item name="colorErrorContainer">@color/duevia_error_container</item>
+        <item name="colorOnErrorContainer">@color/duevia_on_error_container</item>
+
         <item name="android:colorBackground">@color/duevia_background</item>
         <item name="colorSurface">@color/duevia_surface</item>
         <item name="colorSurfaceVariant">@color/duevia_surface_variant</item>
+        <item name="colorSurfaceContainer">@color/duevia_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/duevia_surface_container_high</item>
         <item name="colorOnSurface">@color/duevia_on_surface</item>
         <item name="colorOnSurfaceVariant">@color/duevia_on_surface_variant</item>
         <item name="colorOutline">@color/duevia_outline</item>
+        <item name="colorOutlineVariant">@color/duevia_outline_variant</item>
+
+        <!-- Default Component Styles -->
+        <item name="toolbarStyle">@style/Widget.Duevia.Toolbar</item>
+        <item name="floatingActionButtonStyle">@style/Widget.Duevia.FAB</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Duevia.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Duevia.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Duevia.Large</item>
     </style>
 
     <style name="Theme.Duevia" parent="Base.Theme.Duevia" />

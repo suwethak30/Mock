@@ -1,0 +1,35 @@
+<resources>
+    <!-- Spacing Scale -->
+    <dimen name="duevia_space_xxs">2dp</dimen>
+    <dimen name="duevia_space_xs">4dp</dimen>
+    <dimen name="duevia_space_sm">8dp</dimen>
+    <dimen name="duevia_space_md">12dp</dimen>
+    <dimen name="duevia_space_lg">16dp</dimen>
+    <dimen name="duevia_space_xl">20dp</dimen>
+    <dimen name="duevia_space_xxl">24dp</dimen>
+    <dimen name="duevia_space_section">28dp</dimen>
+
+    <!-- Screen & Component Padding -->
+    <dimen name="duevia_screen_padding">16dp</dimen>
+    <dimen name="duevia_card_padding">16dp</dimen>
+    <dimen name="duevia_card_padding_lg">20dp</dimen>
+
+    <!-- Corner Radii -->
+    <dimen name="duevia_radius_sm">10dp</dimen>
+    <dimen name="duevia_radius_md">14dp</dimen>
+    <dimen name="duevia_radius_lg">20dp</dimen>
+    <dimen name="duevia_radius_xl">24dp</dimen>
+    <dimen name="duevia_radius_pill">999dp</dimen>
+
+    <!-- Strokes & Elevations -->
+    <dimen name="duevia_stroke_hairline">1dp</dimen>
+    <dimen name="duevia_elevation_none">0dp</dimen>
+    <dimen name="duevia_elevation_card">1dp</dimen>
+
+    <!-- Icon & Badge Sizes -->
+    <dimen name="duevia_icon_sm">18dp</dimen>
+    <dimen name="duevia_icon_md">24dp</dimen>
+    <dimen name="duevia_icon_lg">44dp</dimen>
+    <dimen name="duevia_icon_container">44dp</dimen>
+    <dimen name="duevia_touch_target">48dp</dimen>
+</resources>

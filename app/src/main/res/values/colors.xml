@@ -1,5 +1,5 @@
 <resources>
-    <!-- Brand Palette -->
+    <!-- Brand Palette (Light) -->
     <color name="duevia_primary">#1E40AF</color>
     <color name="duevia_on_primary">#FFFFFF</color>
     <color name="duevia_primary_container">#DBEAFE</color>
@@ -10,26 +10,68 @@
     <color name="duevia_secondary_container">#CCFBF1</color>
     <color name="duevia_on_secondary_container">#115E59</color>
 
-    <color name="duevia_accent">#D97706</color>
+    <color name="duevia_tertiary">#B45309</color>
+    <color name="duevia_on_tertiary">#FFFFFF</color>
+    <color name="duevia_tertiary_container">#FEF3C7</color>
+    <color name="duevia_on_tertiary_container">#78350F</color>
 
-    <!-- Light Surfaces -->
-    <color name="duevia_background">#F6F8FC</color>
+    <!-- Semantic Status Colors -->
+    <color name="duevia_status_paid">#047857</color>
+    <color name="duevia_status_paid_container">#D1FAE5</color>
+    <color name="duevia_status_upcoming">#1D4ED8</color>
+    <color name="duevia_status_upcoming_container">#DBEAFE</color>
+    <color name="duevia_status_due_soon">#B45309</color>
+    <color name="duevia_status_due_soon_container">#FEF3C7</color>
+    <color name="duevia_status_overdue">#B91C1C</color>
+    <color name="duevia_status_overdue_container">#FEE2E2</color>
+
+    <!-- Error Palette (Light) -->
+    <color name="duevia_error">#B91C1C</color>
+    <color name="duevia_on_error">#FFFFFF</color>
+    <color name="duevia_error_container">#FEE2E2</color>
+    <color name="duevia_on_error_container">#7F1D1D</color>
+
+    <!-- Light Surfaces & Text -->
+    <color name="duevia_background">#F4F7FB</color>
     <color name="duevia_surface">#FFFFFF</color>
     <color name="duevia_surface_variant">#E8EEF7</color>
+    <color name="duevia_surface_container">#EEF2F9</color>
+    <color name="duevia_surface_container_high">#E4EAF4</color>
     <color name="duevia_on_surface">#0F172A</color>
     <color name="duevia_on_surface_variant">#475569</color>
     <color name="duevia_outline">#CBD5E1</color>
+    <color name="duevia_outline_variant">#E2E8F0</color>
 
-    <!-- Dark Surfaces -->
-    <color name="duevia_background_dark">#0B1220</color>
-    <color name="duevia_surface_dark">#111C30</color>
-    <color name="duevia_surface_variant_dark">#1E2B45</color>
-    <color name="duevia_on_surface_dark">#E2E8F0</color>
-    <color name="duevia_on_surface_variant_dark">#94A3B8</color>
-    <color name="duevia_outline_dark">#334155</color>
-
+    <!-- Brand Palette (Dark) -->
     <color name="duevia_primary_dark">#93C5FD</color>
     <color name="duevia_on_primary_dark">#0B2252</color>
     <color name="duevia_primary_container_dark">#1E3A8A</color>
     <color name="duevia_on_primary_container_dark">#DBEAFE</color>
+
+    <color name="duevia_secondary_dark">#5EEAD4</color>
+    <color name="duevia_on_secondary_dark">#042F2E</color>
+    <color name="duevia_secondary_container_dark">#115E59</color>
+    <color name="duevia_on_secondary_container_dark">#CCFBF1</color>
+
+    <color name="duevia_tertiary_dark">#FCD34D</color>
+    <color name="duevia_on_tertiary_dark">#451A03</color>
+    <color name="duevia_tertiary_container_dark">#78350F</color>
+    <color name="duevia_on_tertiary_container_dark">#FEF3C7</color>
+
+    <!-- Error Palette (Dark) -->
+    <color name="duevia_error_dark">#FCA5A5</color>
+    <color name="duevia_on_error_dark">#450A0A</color>
+    <color name="duevia_error_container_dark">#7F1D1D</color>
+    <color name="duevia_on_error_container_dark">#FEE2E2</color>
+
+    <!-- Dark Surfaces & Text -->
+    <color name="duevia_background_dark">#0B1220</color>
+    <color name="duevia_surface_dark">#111C30</color>
+    <color name="duevia_surface_variant_dark">#1E2B45</color>
+    <color name="duevia_surface_container_dark">#162238</color>
+    <color name="duevia_surface_container_high_dark">#1E2C47</color>
+    <color name="duevia_on_surface_dark">#E2E8F0</color>
+    <color name="duevia_on_surface_variant_dark">#94A3B8</color>
+    <color name="duevia_outline_dark">#334155</color>
+    <color name="duevia_outline_variant_dark">#1E293B</color>
 </resources>
