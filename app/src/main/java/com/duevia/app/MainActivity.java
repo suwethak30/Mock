@@ -1,11 +1,14 @@
 package com.duevia.app;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -28,12 +31,28 @@ public class MainActivity extends AppCompatActivity {
     private FloatingActionButton fabAddDue;
     private BottomNavigationView bottomNavigation;
     private ImageButton btnToolbarNotifications;
+    private ActivityResultLauncher<Intent> addDeadlineLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+        addDeadlineLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                        String title = result.getData().getStringExtra(AddDeadlineActivity.EXTRA_TITLE);
+                        String date = result.getData().getStringExtra(AddDeadlineActivity.EXTRA_DATE);
+                        Snackbar.make(
+                                findViewById(R.id.fragment_container),
+                                getString(R.string.msg_deadline_saved, title, date),
+                                Snackbar.LENGTH_LONG
+                        ).show();
+                    }
+                }
+        );
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -74,8 +93,7 @@ public class MainActivity extends AppCompatActivity {
         btnToolbarNotifications.setOnClickListener(v ->
                 bottomNavigation.setSelectedItemId(R.id.nav_notifications));
 
-        fabAddDue.setOnClickListener(v ->
-                Snackbar.make(findViewById(R.id.fragment_container), R.string.msg_add_due_coming_soon, Snackbar.LENGTH_SHORT).show());
+        fabAddDue.setOnClickListener(v -> openAddDeadline());
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -94,6 +112,10 @@ public class MainActivity extends AppCompatActivity {
         } else {
             syncChromeForItemId(bottomNavigation.getSelectedItemId());
         }
+    }
+
+    public void openAddDeadline() {
+        addDeadlineLauncher.launch(new Intent(this, AddDeadlineActivity.class));
     }
 
     private void navigateTo(

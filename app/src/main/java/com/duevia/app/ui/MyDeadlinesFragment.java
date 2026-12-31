@@ -13,6 +13,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
+import com.duevia.app.MainActivity;
 import com.duevia.app.R;
 import com.duevia.app.model.DueItem;
 import com.google.android.material.chip.ChipGroup;
@@ -52,8 +53,11 @@ public class MyDeadlinesFragment extends Fragment {
         View emptyAction = emptyStateView.findViewById(R.id.btn_empty_action);
         emptyTitle.setText(R.string.deadlines_empty_filtered_title);
         emptySubtitle.setText(R.string.deadlines_empty_filtered_subtitle);
-        emptyAction.setOnClickListener(v ->
-                Snackbar.make(view, R.string.msg_add_due_coming_soon, Snackbar.LENGTH_SHORT).show());
+        emptyAction.setOnClickListener(v -> {
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).openAddDeadline();
+            }
+        });
 
         ChipGroup chipGroup = view.findViewById(R.id.chip_group_deadlines);
         chipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {

@@ -13,6 +13,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
+import com.duevia.app.MainActivity;
 import com.duevia.app.R;
 import com.duevia.app.model.DueItem;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -101,8 +102,11 @@ public class HomeFragment extends Fragment {
     private void bindQuickActions(@NonNull View view) {
         BottomNavigationView bottomNav = requireActivity().findViewById(R.id.bottom_navigation);
 
-        view.findViewById(R.id.action_add_due).setOnClickListener(v ->
-                Snackbar.make(view, R.string.msg_add_due_coming_soon, Snackbar.LENGTH_SHORT).show());
+        view.findViewById(R.id.action_add_due).setOnClickListener(v -> {
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).openAddDeadline();
+            }
+        });
 
         view.findViewById(R.id.action_explore).setOnClickListener(v -> {
             if (bottomNav != null) {
