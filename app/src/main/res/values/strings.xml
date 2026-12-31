@@ -151,9 +151,16 @@
     <!-- Notifications -->
     <string name="notifications_empty_title">You are all caught up</string>
     <string name="notifications_empty_subtitle">Upcoming due reminders and payment alerts will appear here.</string>
-    <string name="notif_status_new">New</string>
-    <string name="notif_status_info">Reminder</string>
-    <string name="notif_status_done">Done</string>
+    <string name="notif_filter_active">Active Reminders</string>
+    <string name="notif_filter_all">All</string>
+    <string name="notif_status_new">Overdue</string>
+    <string name="notif_status_today">Due Today</string>
+    <string name="notif_status_info">Scheduled</string>
+    <string name="notif_status_done">Completed</string>
+    <string name="action_mark_completed">Mark Completed</string>
+    <string name="action_reopen">Reopen</string>
+    <string name="msg_marked_completed">Marked \"%1$s\" as completed and cancelled reminder</string>
+    <string name="msg_reopened_deadline">Reopened \"%1$s\" and synced reminder</string>
 
     <!-- Profile -->
     <string name="profile_name_placeholder">Duevia Member</string>
