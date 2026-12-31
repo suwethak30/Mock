@@ -33,7 +33,6 @@ public class ProfileFragment extends Fragment {
 
     private static final String KEY_USER_NAME = "key_user_name";
     private static final String KEY_USER_EMAIL = "key_user_email";
-    private static final String KEY_REMINDERS_ENABLED = "key_reminders_enabled";
 
     private DeadlineDatabaseHelper dbHelper;
     private SharedPreferences prefs;
@@ -167,11 +166,11 @@ public class ProfileFragment extends Fragment {
 
     private void bindSettings(@NonNull View view) {
         MaterialSwitch reminderSwitch = view.findViewById(R.id.switch_reminders);
-        boolean enabled = prefs.getBoolean(KEY_REMINDERS_ENABLED, true);
+        boolean enabled = prefs.getBoolean(DueviaApplication.KEY_REMINDERS_ENABLED, true);
         reminderSwitch.setChecked(enabled);
 
         reminderSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            prefs.edit().putBoolean(KEY_REMINDERS_ENABLED, isChecked).apply();
+            prefs.edit().putBoolean(DueviaApplication.KEY_REMINDERS_ENABLED, isChecked).apply();
             List<DeadlineRecord> records = dbHelper.getAllDeadlines();
             if (isChecked) {
                 DeadlineReminderScheduler.scheduleAllActive(requireContext(), records);

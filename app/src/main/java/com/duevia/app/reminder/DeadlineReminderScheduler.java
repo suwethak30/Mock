@@ -4,10 +4,11 @@ import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Build;
-import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.duevia.app.DueviaApplication;
 import com.duevia.app.model.DeadlineRecord;
@@ -30,7 +31,21 @@ public final class DeadlineReminderScheduler {
     private DeadlineReminderScheduler() {
     }
 
+    public static boolean areRemindersEnabled(@NonNull Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(
+                DueviaApplication.PREFS_NAME,
+                Context.MODE_PRIVATE
+        );
+        return prefs.getBoolean(DueviaApplication.KEY_REMINDERS_ENABLED, true);
+    }
+
     public static void scheduleAllActive(@NonNull Context context, @NonNull List<DeadlineRecord> records) {
+        if (!areRemindersEnabled(context)) {
+            for (DeadlineRecord record : records) {
+                cancelReminder(context, record.getId());
+            }
+            return;
+        }
         for (DeadlineRecord record : records) {
             scheduleReminder(context, record);
         }
@@ -39,8 +54,8 @@ public final class DeadlineReminderScheduler {
     /**
      * Shows an in-app popup reminder when the app is opened on a deadline's due date.
      */
-    public static void showDueTodayPopupsIfNeeded(@NonNull List<DeadlineRecord> records) {
-        if (!DueviaApplication.isAppInForeground()) {
+    public static void showDueTodayPopupsIfNeeded(@NonNull Context context, @NonNull List<DeadlineRecord> records) {
+        if (!DueviaApplication.isAppInForeground() || !areRemindersEnabled(context)) {
             return;
         }
         String todayText = new SimpleDateFormat("MMM d, yyyy", Locale.getDefault())
@@ -53,7 +68,7 @@ public final class DeadlineReminderScheduler {
             if (DueviaApplication.hasShownPopupInSession(record.getId())) {
                 continue;
             }
-            if (!TextUtils.isEmpty(record.getDueDate())
+            if (record.getDueDate() != null
                     && todayText.equalsIgnoreCase(record.getDueDate().trim())) {
                 DueviaApplication.showForegroundReminderPopup(
                         record.getId(),
@@ -71,7 +86,7 @@ public final class DeadlineReminderScheduler {
         if (record.getId() <= 0) {
             return;
         }
-        if (DeadlineRecord.STATUS_PAID.equals(record.getStatus())) {
+        if (!areRemindersEnabled(context) || DeadlineRecord.STATUS_PAID.equals(record.getStatus())) {
             cancelReminder(context, record.getId());
             return;
         }
@@ -145,11 +160,12 @@ public final class DeadlineReminderScheduler {
         );
     }
 
-    private static long computeTriggerTimeMillis(String dueDateText) {
-        if (TextUtils.isEmpty(dueDateText)) {
+    public static long computeTriggerTimeMillis(@Nullable String dueDateText) {
+        if (dueDateText == null || dueDateText.trim().isEmpty()) {
             return -1L;
         }
         SimpleDateFormat parser = new SimpleDateFormat("MMM d, yyyy", Locale.getDefault());
+        parser.setLenient(false);
         try {
             Date parsed = parser.parse(dueDateText.trim());
             if (parsed == null) {

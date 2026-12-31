@@ -138,6 +138,7 @@ public class MainActivity extends AppCompatActivity {
         super.onResume();
         findViewById(R.id.main).post(() ->
                 DeadlineReminderScheduler.showDueTodayPopupsIfNeeded(
+                        this,
                         new DeadlineDatabaseHelper(this).getAllDeadlines()));
     }
 

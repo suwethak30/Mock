@@ -24,6 +24,7 @@ public class DueviaApplication extends Application implements Application.Activi
 
     public static final String PREFS_NAME = "duevia_prefs";
     public static final String KEY_NIGHT_MODE = "key_night_mode";
+    public static final String KEY_REMINDERS_ENABLED = "key_reminders_enabled";
 
     private static int startedActivityCount = 0;
     private static WeakReference<Activity> currentActivityRef = new WeakReference<>(null);

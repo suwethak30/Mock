@@ -153,6 +153,15 @@ public class DeadlineDatabaseHelper extends SQLiteOpenHelper {
 
     @NonNull
     public static String resolveAutomaticStatus(@Nullable String dueDateText, @Nullable String currentStatus) {
+        return resolveAutomaticStatus(dueDateText, currentStatus, Calendar.getInstance());
+    }
+
+    @NonNull
+    public static String resolveAutomaticStatus(
+            @Nullable String dueDateText,
+            @Nullable String currentStatus,
+            @NonNull Calendar referenceToday
+    ) {
         if (DeadlineRecord.STATUS_PAID.equals(currentStatus)) {
             return DeadlineRecord.STATUS_PAID;
         }
@@ -160,6 +169,7 @@ public class DeadlineDatabaseHelper extends SQLiteOpenHelper {
             return DeadlineRecord.STATUS_UPCOMING;
         }
         SimpleDateFormat parser = new SimpleDateFormat("MMM d, yyyy", Locale.getDefault());
+        parser.setLenient(false);
         try {
             Date parsed = parser.parse(dueDateText.trim());
             if (parsed == null) {
@@ -169,7 +179,7 @@ public class DeadlineDatabaseHelper extends SQLiteOpenHelper {
             dueCal.setTime(parsed);
             normalizeToStartOfDay(dueCal);
 
-            Calendar todayCal = Calendar.getInstance();
+            Calendar todayCal = (Calendar) referenceToday.clone();
             normalizeToStartOfDay(todayCal);
 
             int comparison = dueCal.compareTo(todayCal);
