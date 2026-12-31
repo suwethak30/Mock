@@ -80,4 +80,15 @@
         <item name="android:paddingBottom">@dimen/duevia_space_xxs</item>
         <item name="android:gravity">center</item>
     </style>
+
+    <!-- Bottom Navigation -->
+    <style name="Widget.Duevia.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">?attr/colorSurface</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Duevia.BottomNav.Indicator</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+
+    <style name="Widget.Duevia.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">?attr/colorPrimaryContainer</item>
+    </style>
 </resources>

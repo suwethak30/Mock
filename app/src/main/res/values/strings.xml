@@ -2,6 +2,23 @@
     <string name="app_name">Duevia</string>
     <string name="tagline">Stay ahead of every due date</string>
 
+    <!-- Bottom Navigation Labels -->
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_deadlines">Deadlines</string>
+    <string name="nav_notifications">Alerts</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Destination Toolbar Titles & Subtitles -->
+    <string name="title_explore">Explore Services</string>
+    <string name="subtitle_explore">Browse bills, renewals, and due categories</string>
+    <string name="title_deadlines">My Deadlines</string>
+    <string name="subtitle_deadlines">Track everything coming up and overdue</string>
+    <string name="title_notifications">Notifications</string>
+    <string name="subtitle_notifications">Reminders and status updates</string>
+    <string name="title_profile">Profile</string>
+    <string name="subtitle_profile">Manage your Duevia preferences</string>
+
     <!-- Summary & Stats -->
     <string name="summary_title">Upcoming Dues</string>
     <string name="summary_badge_ready">On Track</string>
@@ -14,10 +31,42 @@
 
     <!-- Sections & Actions -->
     <string name="section_recent_dues">Scheduled Dues</string>
+    <string name="section_service_categories">Categories</string>
+    <string name="section_alerts">Recent Alerts</string>
+    <string name="section_preferences">Preferences</string>
     <string name="action_see_all">See all</string>
     <string name="action_add_first">Add Due</string>
     <string name="add_due_description">Add due item</string>
     <string name="notifications_description">Notifications</string>
+
+    <!-- Explore Services -->
+    <string name="search_services_hint">Search services and bills</string>
+    <string name="category_utilities">Utilities &amp; Bills</string>
+    <string name="category_utilities_desc">Electricity, water, gas, and broadband</string>
+    <string name="category_subscriptions">Subscriptions</string>
+    <string name="category_subscriptions_desc">Streaming, software, and memberships</string>
+    <string name="category_renewals">Renewals &amp; Documents</string>
+    <string name="category_renewals_desc">Insurance, licenses, and warranties</string>
+
+    <!-- My Deadlines Filters -->
+    <string name="filter_all">All</string>
+    <string name="filter_upcoming">Upcoming</string>
+    <string name="filter_overdue">Overdue</string>
+    <string name="filter_paid">Paid</string>
+
+    <!-- Notifications -->
+    <string name="notifications_empty_title">You are all caught up</string>
+    <string name="notifications_empty_subtitle">Upcoming due reminders and payment alerts will appear here.</string>
+
+    <!-- Profile -->
+    <string name="profile_name_placeholder">Duevia Member</string>
+    <string name="profile_email_placeholder">Local account</string>
+    <string name="pref_reminders">Reminder Settings</string>
+    <string name="pref_reminders_desc">Configure alert lead times and quiet hours</string>
+    <string name="pref_appearance">Appearance</string>
+    <string name="pref_appearance_desc">Follows system light and dark theme</string>
+    <string name="pref_about">About Duevia</string>
+    <string name="pref_about_desc">Version 1.0</string>
 
     <!-- Empty State -->
     <string name="empty_title">No dues scheduled yet</string>
