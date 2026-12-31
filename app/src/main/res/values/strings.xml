@@ -25,7 +25,8 @@
     <string name="greeting_evening">Good evening</string>
     <string name="home_welcome_subtitle">Here is your Duevia overview for today</string>
     <string name="section_quick_actions">Quick Actions</string>
-    <string name="section_upcoming_deadlines">Upcoming Deadlines</string>
+    <string name="section_upcoming_deadlines">All Saved Deadlines</string>
+    <string name="label_priority_badge">%1$s Priority</string>
     <string name="quick_action_add">Add Due</string>
     <string name="quick_action_explore">Explore</string>
     <string name="quick_action_deadlines">Deadlines</string>

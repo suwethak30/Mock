@@ -48,7 +48,7 @@
                 android:text="@string/due_item_title_placeholder"
                 android:textAppearance="@style/TextAppearance.Duevia.CardTitle"
                 android:textColor="?attr/colorOnSurface"
-                tools:text="Internet Bill" />
+                tools:text="Electricity Bill" />
 
             <TextView
                 android:id="@+id/text_due_subtitle"
@@ -60,7 +60,17 @@
                 android:text="@string/due_item_subtitle_placeholder"
                 android:textAppearance="@style/TextAppearance.Duevia.Caption"
                 android:textColor="?attr/colorOnSurfaceVariant"
-                tools:text="Due in 3 days" />
+                tools:text="Utilities • Monthly power bill" />
+
+            <TextView
+                android:id="@+id/text_due_priority"
+                style="@style/Widget.Duevia.StatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/duevia_space_xs"
+                android:visibility="gone"
+                tools:text="High Priority"
+                tools:visibility="visible" />
 
         </LinearLayout>
 
@@ -75,9 +85,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/due_item_amount_placeholder"
-                android:textAppearance="@style/TextAppearance.Duevia.CardAmount"
+                android:textAppearance="@style/TextAppearance.Duevia.Caption"
                 android:textColor="?attr/colorOnSurface"
-                tools:text="$49.99" />
+                android:textStyle="bold"
+                tools:text="Jan 2, 2027" />
 
             <TextView
                 android:id="@+id/text_due_status"
