@@ -97,6 +97,17 @@
     <string name="priority_high">High</string>
     <string name="hint_deadline_notes">Notes (optional)</string>
     <string name="action_save_deadline">Save Deadline</string>
+    <string name="title_edit_deadline">Edit Deadline</string>
+    <string name="subtitle_edit_deadline">Update details or status</string>
+    <string name="action_update_deadline">Update Deadline</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_mark_paid">Mark Paid</string>
+    <string name="action_mark_upcoming">Mark Upcoming</string>
+    <string name="confirm_delete_title">Delete deadline?</string>
+    <string name="confirm_delete_message">This will permanently remove \"%1$s\" from Duevia.</string>
+    <string name="msg_deadline_updated">Updated deadline: %1$s</string>
+    <string name="msg_deadline_deleted">Deleted: %1$s</string>
     <string name="error_title_required">Please enter a deadline title</string>
     <string name="error_date_required">Please choose a deadline date</string>
     <string name="msg_deadline_saved">Saved deadline: %1$s (%2$s)</string>
